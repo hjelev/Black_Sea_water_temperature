@@ -1,17 +1,6 @@
 {
-"updated": "2026-12-17T23:30:47Z",
+"updated": "2026-12-18T04:46:33Z",
 "days": [
-{
-"date": "2026-12-12",
-"temp_max": 9.8,
-"temp_min": 3.5,
-"uv_max": 0.2,
-"wind_max": 32.3,
-"wind_dir": 320,
-"code": 61,
-"sunrise": "2026-12-12T05:28",
-"sunset": "2026-12-12T14:35"
-},
 {
 "date": "2026-12-13",
 "temp_max": 6.8,
@@ -62,7 +51,7 @@
 "temp_min": 5.5,
 "uv_max": 2.1,
 "wind_max": 13.7,
-"wind_dir": 238,
+"wind_dir": 240,
 "code": 2,
 "sunrise": "2026-12-17T05:31",
 "sunset": "2026-12-17T14:37"
@@ -70,32 +59,32 @@
 {
 "date": "2026-12-18",
 "temp_max": 9.1,
-"temp_min": 6.9,
+"temp_min": 7.0,
 "uv_max": 2.1,
-"wind_max": 7.6,
-"wind_dir": 287,
+"wind_max": 8.5,
+"wind_dir": 289,
 "code": 3,
 "sunrise": "2026-12-18T05:32",
 "sunset": "2026-12-18T14:37"
 },
 {
 "date": "2026-12-19",
-"temp_max": 13.0,
-"temp_min": 7.6,
+"temp_max": 12.7,
+"temp_min": 7.5,
 "uv_max": 2.05,
-"wind_max": 16.3,
-"wind_dir": 252,
+"wind_max": 14.1,
+"wind_dir": 257,
 "code": 3,
 "sunrise": "2026-12-19T05:33",
 "sunset": "2026-12-19T14:37"
 },
 {
 "date": "2026-12-20",
-"temp_max": 14.4,
-"temp_min": 9.4,
+"temp_max": 13.5,
+"temp_min": 9.1,
 "uv_max": 2.05,
-"wind_max": 12.6,
-"wind_dir": 217,
+"wind_max": 13.0,
+"wind_dir": 219,
 "code": 3,
 "sunrise": "2026-12-20T05:33",
 "sunset": "2026-12-20T14:38"
@@ -103,50 +92,36 @@
 {
 "date": "2026-12-21",
 "temp_max": 13.2,
-"temp_min": 10.7,
+"temp_min": 10.6,
 "uv_max": 2.05,
 "wind_max": 22.9,
-"wind_dir": 168,
+"wind_dir": 169,
 "code": 3,
 "sunrise": "2026-12-21T05:34",
 "sunset": "2026-12-21T14:38"
+},
+{
+"date": "2026-12-22",
+"temp_max": 11.0,
+"temp_min": 10.4,
+"uv_max": 0.9,
+"wind_max": 29.0,
+"wind_dir": 156,
+"code": 61,
+"sunrise": "2026-12-22T05:34",
+"sunset": "2026-12-22T14:39"
 }
 ],
 "current": {
-"temp": 7.4,
-"feels_like": 5.3,
-"humidity": 81,
-"wind": 5.1,
-"wind_dir": 274,
+"temp": 7.1,
+"feels_like": 4.9,
+"humidity": 72,
+"wind": 2.5,
+"wind_dir": 262,
 "uv": 0.0,
 "code": 0
 },
 "hourly": [
-{
-"time": "2026-12-15T23:00",
-"temp": 3.7,
-"code": 0
-},
-{
-"time": "2026-12-16T00:00",
-"temp": 4.0,
-"code": 1
-},
-{
-"time": "2026-12-16T01:00",
-"temp": 3.9,
-"code": 1
-},
-{
-"time": "2026-12-16T02:00",
-"temp": 3.9,
-"code": 1
-},
-{
-"time": "2026-12-16T03:00",
-"temp": 3.7,
-"code": 2
-},
 {
 "time": "2026-12-16T04:00",
 "temp": 3.9,
@@ -354,37 +329,53 @@
 },
 {
 "time": "2026-12-17T21:00",
-"temp": 7.8,
-"code": 0
-},
-{
-"time": "2026-12-17T22:00",
 "temp": 7.6,
 "code": 0
 },
 {
-"time": "2026-12-17T23:30",
+"time": "2026-12-17T22:00",
 "temp": 7.4,
+"code": 0
+},
+{
+"time": "2026-12-17T23:00",
+"temp": 7.3,
+"code": 0
+},
+{
+"time": "2026-12-18T00:00",
+"temp": 7.4,
+"code": 0
+},
+{
+"time": "2026-12-18T01:00",
+"temp": 7.2,
+"code": 0
+},
+{
+"time": "2026-12-18T02:00",
+"temp": 7.0,
+"code": 0
+},
+{
+"time": "2026-12-18T03:00",
+"temp": 7.0,
+"code": 0
+},
+{
+"time": "2026-12-18T04:46",
+"temp": 7.1,
 "code": 0
 }
 ],
 "marine": {
 "current": {
-"wave": 0.22,
-"wave_dir": 106,
-"period": 3.35,
+"wave": 0.2,
+"wave_dir": 110,
+"period": 3.6,
 "sst": 8.9
 },
 "days": [
-{
-"date": "2026-12-14",
-"wave_max": 0.66,
-"wave_dir": 76,
-"period_max": 9.1,
-"sst": 9.2,
-"sst_min": 9.2,
-"sst_max": 9.3
-},
 {
 "date": "2026-12-15",
 "wave_max": 1.48,
@@ -406,7 +397,7 @@
 {
 "date": "2026-12-17",
 "wave_max": 0.48,
-"wave_dir": 71,
+"wave_dir": 74,
 "period_max": 5.75,
 "sst": 9.0,
 "sst_min": 8.9,
@@ -414,35 +405,35 @@
 },
 {
 "date": "2026-12-18",
-"wave_max": 0.38,
+"wave_max": 0.34,
 "wave_dir": 111,
-"period_max": 3.45,
+"period_max": 3.9,
 "sst": 8.9,
 "sst_min": 8.9,
 "sst_max": 9.1
 },
 {
 "date": "2026-12-19",
-"wave_max": 0.52,
-"wave_dir": 108,
-"period_max": 4.7,
+"wave_max": 0.48,
+"wave_dir": 115,
+"period_max": 4.45,
 "sst": 9.0,
 "sst_min": 8.9,
 "sst_max": 9.0
 },
 {
 "date": "2026-12-20",
-"wave_max": 0.5,
-"wave_dir": 131,
-"period_max": 4.85,
+"wave_max": 0.46,
+"wave_dir": 132,
+"period_max": 4.75,
 "sst": 9.0,
 "sst_min": 8.9,
 "sst_max": 9.2
 },
 {
 "date": "2026-12-21",
-"wave_max": 0.72,
-"wave_dir": 143,
+"wave_max": 0.58,
+"wave_dir": 145,
 "period_max": 3.95,
 "sst": 9.1,
 "sst_min": 9.0,
@@ -450,8 +441,8 @@
 },
 {
 "date": "2026-12-22",
-"wave_max": 0.9,
-"wave_dir": 142,
+"wave_max": 0.84,
+"wave_dir": 141,
 "period_max": 4.1,
 "sst": 9.2,
 "sst_min": 9.1,
@@ -459,19 +450,28 @@
 },
 {
 "date": "2026-12-23",
-"wave_max": 0.46,
-"wave_dir": 115,
-"period_max": 4.5,
+"wave_max": 0.44,
+"wave_dir": 108,
+"period_max": 4.9,
 "sst": 9.3,
 "sst_min": 9.2,
 "sst_max": 9.4
+},
+{
+"date": "2026-12-24",
+"wave_max": 1.06,
+"wave_dir": 45,
+"period_max": 5.05,
+"sst": 9.2,
+"sst_min": 9.2,
+"sst_max": 9.3
 }
 ]
 },
 "air": {
-"aqi": 34,
-"pm2_5": 12.0,
-"pm10": 12.8,
+"aqi": 31,
+"pm2_5": 10.6,
+"pm10": 12.3,
 "pollen": {
 "alder": 0.0,
 "birch": 0.0,
