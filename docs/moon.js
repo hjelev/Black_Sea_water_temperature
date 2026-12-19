@@ -282,8 +282,19 @@
         renderDays();
     }
 
+    // Month links (#january ...) open that month's collapsed day table.
+    function openMonth() {
+        const el = location.hash && document.getElementById(location.hash.slice(1));
+        if (el && el.tagName === 'DETAILS') {
+            el.open = true;
+            el.scrollIntoView();
+        }
+    }
+    window.addEventListener('hashchange', openMonth);
+
     renderAll();
     renderYear();
+    openMonth();
     // Keep the "now" panel live while the page stays open.
     setInterval(() => { if (!selected) renderNow(); }, 60000);
 })();

@@ -1320,6 +1320,37 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
 .moon-table td { white-space: nowrap; }
 .moon-year-date { font-weight: 600; }
 .moon-zodiac { display: block; font-size: 0.8rem; color: var(--text-muted); }
+.moon-year-facts { line-height: 1.6; max-width: 75ch; margin: -0.75rem 0 1.5rem; }
+.moon-month-links { margin-bottom: 1rem; }
+/* Day-by-day calendar: one collapsible panel per month */
+.moon-month { background: var(--panel); border-radius: var(--radius); margin-bottom: 0.5rem; }
+.moon-month > summary {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem;
+    padding: 0.8rem 1rem; cursor: pointer; list-style: none;
+}
+.moon-month > summary::-webkit-details-marker { display: none; }
+.moon-month > summary::before {
+    content: "›"; color: var(--accent); font-weight: 700; font-size: 1.3rem; line-height: 1;
+    transition: transform 0.15s;
+}
+.moon-month[open] > summary::before { transform: rotate(90deg); }
+.moon-month > summary h3 { margin: 0; color: var(--text); font-size: 1.1rem; }
+.moon-month-marks {
+    display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem;
+    color: var(--text-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums;
+}
+.moon-month-marks .moon-svg { margin-right: 0.15rem; }
+.moon-month .table-scroll { background: none; padding-top: 0; }
+.moon-day-table th, .moon-day-table td { text-align: left; white-space: nowrap; padding: 0.4rem 0.6rem; }
+.moon-day-table th:nth-child(3), .moon-day-table td:nth-child(3),
+.moon-day-table th:nth-child(4), .moon-day-table td:nth-child(4) { text-align: right; }
+.moon-day-table tr.moon-principal td { background: var(--accent-light); }
+.moon-wd { color: var(--text-muted); font-size: 0.8rem; }
+.moon-emoji { font-size: 1.05rem; margin-right: 0.2rem; }
+.moon-table tr.moon-principal td { font-weight: 600; }
+.moon-super .location-description, .moon-eclipses .location-description { margin: 0 0 1rem; }
+.moon-ecl-table td { white-space: normal; min-width: 9rem; }
+.moon-ecl-table td:first-child { white-space: nowrap; min-width: 0; }
 @media (max-width: 600px) {
     .moon-cards { grid-template-columns: 1fr; }
     .moon-card {
