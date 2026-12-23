@@ -1707,8 +1707,8 @@ def write_location_pages(stats):
                     if indexed and galleries.get(slug):
                         structured.append(gallery_ld(galleries[slug], CAPTIONS[slug][lang],
                                                      url_for(path, lang)))
-                    body = (body.replace("{lat}", str(loc["lat"]))
-                                .replace("{lon}", str(loc["lon"])))
+                    body = (body.replace("{lat}", str(loc["place_lat"]))
+                                .replace("{lon}", str(loc["place_lon"])))
                 body = body.replace('<div class="container">',
                                     '<div class="container">\n'
                                     + breadcrumb_html(crumbs, lang), 1)
