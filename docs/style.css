@@ -1335,7 +1335,12 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
     transition: transform 0.15s;
 }
 .moon-month[open] > summary::before { transform: rotate(90deg); }
-.moon-month > summary h3 { margin: 0; color: var(--text); font-size: 1.1rem; }
+.moon-month-name { font-weight: 600; }
+.moon-month-sec { margin: 0 0 2rem; scroll-margin-top: 110px; }
+.moon-month-sec > h3 { margin: 0 0 0.5rem; color: var(--text); font-size: 1.2rem; }
+.moon-month-sec > p { margin: 0 0 0.6rem; line-height: 1.6; max-width: 75ch; }
+.moon-month-sec strong { font-weight: 600; }
+.moon-month-more { color: var(--text-muted); }
 .moon-month-marks {
     display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem;
     color: var(--text-muted); font-size: 0.9rem; font-variant-numeric: tabular-nums;

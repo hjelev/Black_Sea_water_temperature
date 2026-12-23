@@ -285,8 +285,9 @@
     // Month links (#january ...) open that month's collapsed day table.
     function openMonth() {
         const el = location.hash && document.getElementById(location.hash.slice(1));
-        if (el && el.tagName === 'DETAILS') {
-            el.open = true;
+        const days = el && el.querySelector('details.moon-month');
+        if (days) {
+            days.open = true;
             el.scrollIntoView();
         }
     }

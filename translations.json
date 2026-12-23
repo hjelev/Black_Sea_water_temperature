@@ -525,7 +525,6 @@
     "seo_moon_black": "The new moon on {date} is the second of the month, sometimes called a “black moon”.",
     "seo_moon_closest": "The closest full moon is on {date} ({dist} from Earth) and the farthest on {far_date} ({far_dist}).",
     "seo_moon_easter": "The first full moon of spring is on {date}; Orthodox Easter in {year} falls on {easter}.",
-    "seo_moon_days_h2": "Moon phases day by day in {year}",
     "seo_moon_days_note": "The Moon's phase, illumination and zodiac sign at noon each day, the lunar day (days since the last new moon) and moonrise and moonset for {place}. Times are in {tz}.",
     "seo_moon_col_date": "Date",
     "seo_moon_col_phase": "Phase",
@@ -595,7 +594,14 @@
     "seo_wx_day": "Day",
     "seo_wx_cond": "Conditions",
     "seo_wx_air": "Air",
-    "seo_wx_waves": "Waves"
+    "seo_wx_waves": "Waves",
+    "seo_moon_months_h2": "New moon and full moon dates by month in {year}",
+    "seo_moon_m_h3": "New moon and full moon in {month} {year}",
+    "seo_moon_m_new": "New moon in {month} {year}: {list}.",
+    "seo_moon_m_full": "Full moon in {month} {year}: {list}.",
+    "seo_moon_m_item": "{date} ({wd}) at {time}, Moon in {sign}",
+    "seo_moon_m_none": "none this month",
+    "seo_moon_m_days": "{month} {year} day by day"
   },
   "bg": {
     "title_dashboard": "Температура на водата в Черно море",
@@ -1123,7 +1129,6 @@
     "seo_moon_black": "Новолунието на {date} е второто за месеца и понякога се нарича „черна луна“.",
     "seo_moon_closest": "Най-близкото пълнолуние е на {date} ({dist} от Земята), а най-далечното — на {far_date} ({far_dist}).",
     "seo_moon_easter": "Първото пролетно пълнолуние е на {date}, а православният Великден през {year} г. е на {easter}.",
-    "seo_moon_days_h2": "Фазите на луната по дни през {year} г.",
     "seo_moon_days_note": "Фазата, осветеността и зодиакалният знак на луната в 12:00 ч. всеки ден, лунният ден (дни от последното новолуние) и изгревът и залезът на луната за {place}. Часовете са в {tz}.",
     "seo_moon_col_date": "Дата",
     "seo_moon_col_phase": "Фаза",
@@ -1193,7 +1198,14 @@
     "seo_wx_day": "Ден",
     "seo_wx_cond": "Време",
     "seo_wx_air": "Въздух",
-    "seo_wx_waves": "Вълни"
+    "seo_wx_waves": "Вълни",
+    "seo_moon_months_h2": "Новолуние и пълнолуние по месеци през {year} г.",
+    "seo_moon_m_h3": "Новолуние и пълнолуние през {month} {year} г.",
+    "seo_moon_m_new": "Новолуние през {month} {year} г.: {list}.",
+    "seo_moon_m_full": "Пълнолуние през {month} {year} г.: {list}.",
+    "seo_moon_m_item": "{date} ({wd}) в {time} ч., зодия {sign}",
+    "seo_moon_m_none": "няма през този месец",
+    "seo_moon_m_days": "{month} {year} по дни"
   },
   "ru": {
     "title_dashboard": "Температура воды в Черном море",
@@ -1721,7 +1733,6 @@
     "seo_moon_black": "Новолуние {date} — второе за месяц, его иногда называют «чёрной луной».",
     "seo_moon_closest": "Ближайшее к Земле полнолуние — {date} ({dist}), самое далёкое — {far_date} ({far_dist}).",
     "seo_moon_easter": "Первое весеннее полнолуние — {date}, православная Пасха в {year} году — {easter}.",
-    "seo_moon_days_h2": "Фазы Луны по дням в {year} году",
     "seo_moon_days_note": "Фаза, освещённость и знак зодиака Луны в 12:00 каждого дня, лунный день (дни после последнего новолуния), восход и заход Луны {place_in}. Время {tz}.",
     "seo_moon_col_date": "Дата",
     "seo_moon_col_phase": "Фаза",
@@ -1791,7 +1802,14 @@
     "seo_wx_day": "День",
     "seo_wx_cond": "Погода",
     "seo_wx_air": "Воздух",
-    "seo_wx_waves": "Волны"
+    "seo_wx_waves": "Волны",
+    "seo_moon_months_h2": "Новолуния и полнолуния по месяцам в {year} году",
+    "seo_moon_m_h3": "Новолуние и полнолуние {month_in} {year} года",
+    "seo_moon_m_new": "Новолуние {month_in} {year} года: {list}.",
+    "seo_moon_m_full": "Полнолуние {month_in} {year} года: {list}.",
+    "seo_moon_m_item": "{date} ({wd}) в {time}, знак зодиака — {sign}",
+    "seo_moon_m_none": "в этом месяце нет",
+    "seo_moon_m_days": "{month} {year} по дням"
   },
   "tr": {
     "title_dashboard": "Karadeniz Deniz Suyu Sıcaklığı",
@@ -2319,7 +2337,6 @@
     "seo_moon_black": "{date} tarihindeki yeni ay ayın ikinci yeni ayıdır ve bazen “kara ay” olarak adlandırılır.",
     "seo_moon_closest": "Dünya'ya en yakın dolunay {date} ({dist}), en uzak dolunay ise {far_date} ({far_dist}) tarihindedir.",
     "seo_moon_easter": "",
-    "seo_moon_days_h2": "{year} yılında gün gün Ay evreleri",
     "seo_moon_days_note": "Her gün saat 12:00'de Ay'ın evresi, aydınlanması ve burcu, Ay günü (son yeni aydan bu yana geçen gün) ve {place} için Ay'ın doğuş ve batış saatleri. Saatler {tz}.",
     "seo_moon_col_date": "Tarih",
     "seo_moon_col_phase": "Evre",
@@ -2389,7 +2406,14 @@
     "seo_wx_day": "Gün",
     "seo_wx_cond": "Hava",
     "seo_wx_air": "Sıcaklık",
-    "seo_wx_waves": "Dalga"
+    "seo_wx_waves": "Dalga",
+    "seo_moon_months_h2": "{year} yılında aylara göre yeni ay ve dolunay tarihleri",
+    "seo_moon_m_h3": "{month} {year} yeni ay ve dolunay",
+    "seo_moon_m_new": "{month} {year} yeni ay: {list}.",
+    "seo_moon_m_full": "{month} {year} dolunay: {list}.",
+    "seo_moon_m_item": "{date} ({wd}) saat {time}, burç: {sign}",
+    "seo_moon_m_none": "bu ay yok",
+    "seo_moon_m_days": "{month} {year} gün gün"
   },
   "ro": {
     "title_dashboard": "Temperatura apei Mării Negre",
@@ -2917,7 +2941,6 @@
     "seo_moon_black": "Luna nouă din {date} este a doua din lună și este numită uneori „lună neagră”.",
     "seo_moon_closest": "Cea mai apropiată lună plină este pe {date} ({dist} de Pământ), iar cea mai îndepărtată pe {far_date} ({far_dist}).",
     "seo_moon_easter": "Prima lună plină a primăverii este pe {date}, iar Paștele ortodox în {year} este pe {easter}.",
-    "seo_moon_days_h2": "Fazele Lunii pe zile în {year}",
     "seo_moon_days_note": "Faza, iluminarea și zodia Lunii la ora 12:00 în fiecare zi, ziua lunară (zile de la ultima lună nouă) și răsăritul și apusul Lunii pentru {place}. Orele sunt în {tz}.",
     "seo_moon_col_date": "Data",
     "seo_moon_col_phase": "Faza",
@@ -2987,6 +3010,13 @@
     "seo_wx_day": "Ziua",
     "seo_wx_cond": "Vremea",
     "seo_wx_air": "Aer",
-    "seo_wx_waves": "Valuri"
+    "seo_wx_waves": "Valuri",
+    "seo_moon_months_h2": "Lună nouă și lună plină pe luni în {year}",
+    "seo_moon_m_h3": "Lună nouă și lună plină în {month} {year}",
+    "seo_moon_m_new": "Lună nouă în {month} {year}: {list}.",
+    "seo_moon_m_full": "Lună plină în {month} {year}: {list}.",
+    "seo_moon_m_item": "{date} ({wd}) la ora {time}, zodia {sign}",
+    "seo_moon_m_none": "nu există în această lună",
+    "seo_moon_m_days": "{month} {year} pe zile"
   }
 }

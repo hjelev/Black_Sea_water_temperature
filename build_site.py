@@ -465,8 +465,8 @@ MONTH_META = {
 }
 
 
-# Moon phase pages: /moon-phases/ for the current year, /moon-phases/<year>/
-# for the others. {year} = the page's year.
+# Moon phase pages: /moon-phases/ ("title", the Moon today) and one page per
+# year at /moon-phases/<year>/ ("title_year"). {year} = the page's year.
 MOON_META = {
     "title": {
         "en": "Moon Phase Today & Lunar Calendar {year} — Full Moon, New Moon Dates",
@@ -1957,9 +1957,13 @@ def moon_years():
     return year, range(year - MOON_YEARS_BEFORE, year + MOON_YEARS_AFTER + 1)
 
 
+# The "Moon today" page. Every year, the current one included, also has its own
+# page at a URL that never changes, so a page keeps its ranking at New Year.
+MOON_HOME = "moon-phases/"
+
+
 def moon_path(year):
-    return "moon-phases/" if year == datetime.date.today().year \
-        else "moon-phases/{}/".format(year)
+    return "{}{}/".format(MOON_HOME, year)
 
 
 def moon_svg(pos, size):
@@ -2182,9 +2186,53 @@ def moon_static_panels(phases, year, current, lang):
     return h2, now, cycle, "".join(days)
 
 
-def moon_month_tables(phases, year, current, lang):
-    """The day-by-day calendar: a collapsible table per month (open: the
-    current month on the current year's page, January otherwise)."""
+def moon_month_text(phases, year, month, lang):
+    """Plain sentences on one month: its new and full moons, the quarters and
+    any eclipses."""
+    tr = TR[lang]
+    lower = lambda s: s[:1].lower() + s[1:] if lang != "tr" else s
+    by_phase = {q: [] for q in range(4)}
+    for unix, q in moon_year_phases(phases, year, lang):
+        local = moon_local(unix, lang)
+        if local.month != month:
+            continue
+        if q in (moon.NEW, moon.FULL):
+            text = tr_fmt(lang, "seo_moon_m_item", date=moon_date_text(local.date(), lang),
+                          wd=tr["seo_weekdays"][local.weekday()], time=moon_hm(unix, lang),
+                          sign=tr["zodiac"][moon.zodiac_index(unix, q)])
+            dist = moon.moon_state(unix)["dist"]
+            if q == moon.FULL and (dist < SUPERMOON_KM or dist > MICROMOON_KM):
+                text += " — {} ({})".format(
+                    lower(tr["seo_moon_super" if dist < SUPERMOON_KM else "seo_moon_micro"]),
+                    fmt_km(dist, lang))
+        else:
+            text = "{}, {}".format(moon_date_text(local.date(), lang), moon_hm(unix, lang))
+        by_phase[q].append(text)
+    names = dict(year=year, month=month_name(lang, month - 1), month_in=month_in(month - 1, lang))
+    listing = lambda q: "; ".join(by_phase[q]) or tr["seo_moon_m_none"]
+    main = [tr_fmt(lang, "seo_moon_m_new", list=listing(moon.NEW), **names),
+            tr_fmt(lang, "seo_moon_m_full", list=listing(moon.FULL), **names)]
+    more = ["{}: {}.".format(tr["moon_phases"][q * 2], "; ".join(by_phase[q]))
+            for q in (1, 3) if by_phase[q]]
+    for ecl, label, vis in moon_eclipses(year, lang):
+        local = moon_local(ecl["unix"], lang)
+        if local.month == month:
+            more.append("{}: {} — {}: {}.".format(
+                label, moon_date_text(local.date(), lang), moon_place(lang)[1],
+                lower(vis or tr["seo_moon_vis_none"])))
+    return main, more
+
+
+def moon_month_links(lang, base=""):
+    """Links to the month sections, on this page or on the page at base."""
+    return "\n".join('        <a class="nearby-link" href="{}#{}">{}</a>'.format(
+        base, MONTH_SLUGS[i], escape(capitalize(month_name(lang, i)))) for i in range(12))
+
+
+def moon_month_sections(phases, year, current, lang):
+    """A section per month: its new and full moons as text and a collapsible
+    day-by-day table (open: the current month on the current year's page,
+    January otherwise)."""
     tr = TR[lang]
     by_day = moon_principal_by_day(phases, lang)
     open_month = datetime.date.today().month if year == current else 1
@@ -2216,8 +2264,15 @@ def moon_month_tables(phases, year, current, lang):
                     zod=moon_zodiac_html(st["zodiac"], lang),
                     rise=moon_hm(d["rise"], lang) if d["rise"] else "—",
                     set=moon_hm(d["set"], lang) if d["set"] else "—"))
-        out.append('''    <details class="moon-month" id="{slug}"{open}>
-        <summary><h3>{month} {year}</h3><span class="moon-month-marks">{marks}</span></summary>
+        main, more = moon_month_text(phases, year, month, lang)
+        names = dict(year=year, month=month_name(lang, month - 1),
+                     month_in=month_in(month - 1, lang))
+        out.append('''    <section class="moon-month-sec" id="{slug}">
+    <h3>{h3}</h3>
+    <p><strong>{main_new}</strong><br><strong>{main_full}</strong></p>
+    <p class="moon-month-more">{more}</p>
+    <details class="moon-month"{open}>
+        <summary><span class="moon-month-name">{days}</span><span class="moon-month-marks">{marks}</span></summary>
         <div class="table-scroll">
         <table class="month-table moon-day-table">
             <thead><tr>{head}</tr></thead>
@@ -2226,12 +2281,14 @@ def moon_month_tables(phases, year, current, lang):
             </tbody>
         </table>
         </div>
-    </details>'''.format(slug=MONTH_SLUGS[month - 1], open=" open" if month == open_month else "",
-                         month=escape(capitalize(month_name(lang, month - 1))), year=year,
+    </details>
+    </section>'''.format(slug=MONTH_SLUGS[month - 1], open=" open" if month == open_month else "",
+                         h3=escape(tr_fmt(lang, "seo_moon_m_h3", **names)),
+                         main_new=escape(main[0]), main_full=escape(main[1]),
+                         more=escape(" ".join(more)),
+                         days=escape(capitalize(tr_fmt(lang, "seo_moon_m_days", **names))),
                          marks=" ".join(marks), head=head, rows="\n".join(rows)))
-    links = "\n".join('        <a class="nearby-link" href="#{}">{}</a>'.format(
-        MONTH_SLUGS[i], escape(capitalize(month_name(lang, i)))) for i in range(12))
-    return links, "\n".join(out)
+    return "\n".join(out)
 
 
 def moon_year_phases(phases, year, lang):
@@ -2450,22 +2507,40 @@ def write_moon_pages():
     # seconds) shows the same HH:MM.
     phases = [(int(round(u / 60.0)) * 60, q) for u, q in moon.phases(years[0] - 1, years[-1] + 1)]
     write_moon_data(phases, years)
-    for year in years:
-        path = moon_path(year)
+    pages = [(MOON_HOME, current)] + [(moon_path(y), y) for y in years]
+    for path, year in pages:
+        home = path == MOON_HOME
         for lang in LANGS:
             tr = TR[lang]
             fields = dict(year=year)
-            title = MOON_META["title" if year == current else "title_year"][lang].format(**fields)
+            title = MOON_META["title" if home else "title_year"][lang].format(**fields)
             desc = MOON_META["desc"][lang].format(**fields)
             names = tr["moon_phases"]
             _loc, place, place_in = moon_place(lang)
             now_h2, now_html, cycle_html, days_html = moon_static_panels(phases, year, current, lang)
-            month_links, month_tables = moon_month_tables(phases, year, current, lang)
             faq = moon_faq(phases, year, current, lang)
             year_links = "\n".join(
                 '        <a class="nearby-link" href="/{}"{}>{}</a>'.format(
-                    moon_path(y), ' aria-current="page"' if y == year else "", y)
+                    moon_path(y), ' aria-current="page"' if moon_path(y) == path else "", y)
                 for y in years)
+            note = escape(tr_fmt(lang, "seo_moon_days_note", place=place,
+                                 place_in=place_in, tz=tr["seo_moon_tz"]))
+            # The home page only links to the months; they live on the year's page.
+            months_html = """    <section class="moon-days-section">
+    <h2>{h2}</h2>
+    {note}<div class="nearby-links moon-month-links">
+{links}
+    </div>
+{sections}
+    </section>""".format(
+                h2=escape(tr_fmt(lang, "seo_moon_months_h2", year=year)),
+                note="" if home else '<p class="tip">{}</p>\n    '.format(note),
+                links=moon_month_links(lang, "/" + moon_path(year) if home else ""),
+                sections="" if home else moon_month_sections(phases, year, current, lang))
+            cycle_days = """    <h2 data-i18n="moon_cycle_h2">Phases of the current lunar cycle</h2>
+    <div id="moon-cycle" class="moon-cards">{}</div>
+    <h2 data-i18n="moon_days_h2">The next 5 days</h2>
+    <div id="moon-days" class="moon-cards">{}</div>""".format(cycle_html, days_html)
             inner = """    <h1>{h1}</h1>
     <p class="subtitle">{intro}</p>
     <p class="moon-year-facts">{facts}</p>
@@ -2480,10 +2555,7 @@ def write_moon_pages():
             <p class="tip" data-i18n="moon_cal_tip">Tap a day to see the Moon at noon that day.</p>
         </section>
     </div>
-    <h2 data-i18n="moon_cycle_h2">Phases of the current lunar cycle</h2>
-    <div id="moon-cycle" class="moon-cards">{cycle_html}</div>
-    <h2 data-i18n="moon_days_h2">The next 5 days</h2>
-    <div id="moon-days" class="moon-cards">{days_html}</div>
+{before}
     <section id="moon-year">
     <h2>{year_h2}</h2>
     <div class="nearby-links moon-year-links">
@@ -2499,14 +2571,8 @@ def write_moon_pages():
     </table>
     </div>
     </section>
-    <section class="moon-days-section">
-    <h2>{days_h2}</h2>
-    <p class="tip">{days_note}</p>
-    <div class="nearby-links moon-month-links">
-{month_links}
-    </div>
-{month_tables}
-    </section>
+{months_html}
+{after}
 {supermoons}
 {eclipses}
     <section class="faq">
@@ -2526,17 +2592,15 @@ def write_moon_pages():
                 intro=escape(tr_fmt(lang, "seo_moon_intro", year=year)),
                 facts=escape(" ".join(sum(moon_facts(phases, year, lang), []))),
                 year=year, now_h2=escape(now_h2), now_html=now_html,
-                cycle_html=cycle_html, days_html=days_html,
+                # Year pages lead with the calendar, the home page with today.
+                before=cycle_days if home else "", after="" if home else cycle_days,
+                months_html=months_html,
                 year_h2=escape(tr_fmt(lang, "moon_year_h2", year=year)),
                 year_links=year_links,
                 tz_note=escape(tr_fmt(lang, "moon_tz_note", tz=MOON_TZ[lang][0])),
                 head="".join("<th>{} {}</th>".format(moon_svg(q / 4, 16), escape(names[q * 2]))
                              for q in range(4)),
                 rows=moon_year_rows(phases, year, lang),
-                days_h2=escape(tr_fmt(lang, "seo_moon_days_h2", year=year)),
-                days_note=escape(tr_fmt(lang, "seo_moon_days_note", place=place,
-                                        place_in=place_in, tz=tr["seo_moon_tz"])),
-                month_links=month_links, month_tables=month_tables,
                 supermoons=moon_supermoon_html(phases, year, lang),
                 eclipses=moon_eclipse_html(year, lang),
                 faq_h2=escape(tr["faq_h2"]),
@@ -2550,13 +2614,24 @@ def write_moon_pages():
                 method=escape(tr["seo_moon_method"]),
                 browse=browse_links_html(lang))
             crumbs = [(tr["crumb_home"], url_for("", lang)),
-                      (tr["nav_moon"], url_for(moon_path(current), lang))]
-            if year != current:
+                      (tr["nav_moon"], url_for(MOON_HOME, lang))]
+            if not home:
                 crumbs.append((str(year), url_for(path, lang)))
             write_simple_page(lang, path, title, desc, crumbs, inner,
                               structured=[faq_ld(faq)],
                               image=og_image_url("moon-{}".format(year)))
-        print("wrote moon phase page {} x {} languages".format(year, len(LANGS)))
+        print("wrote {} x {} languages".format(path, len(LANGS)))
+
+
+def moon_links_html(lang):
+    """Hub links to this and next year's lunar calendar."""
+    current, _years = moon_years()
+    links = "\n".join('        <a class="nearby-link" href="/{}">{}</a>'.format(
+        moon_path(y), escape(tr_fmt(lang, "moon_year_h2", year=y)))
+        for y in (current, current + 1))
+    return ('    <section class="browse">\n    <h2>{}</h2>\n'
+            '    <div class="nearby-links">\n{}\n    </div>\n    </section>'.format(
+                escape(TR[lang]["nav_moon"]), links))
 
 
 def write_hub(stats):
@@ -2637,7 +2712,8 @@ def write_hub(stats):
 </body>
 </html>
 """.format(nav=SITE_NAV, footer=SITE_FOOTER, sections="\n".join(sections),
-           search_ph=escape(TR[lang]["hub_search"]), browse=browse_links_html(lang))
+           search_ph=escape(TR[lang]["hub_search"]),
+           browse=browse_links_html(lang) + "\n" + moon_links_html(lang))
         body = prefix_links(body, lang)
         page = version_assets(bake(head + body, lang))
         out_dir = out_dir_for(lang)
@@ -2696,8 +2772,9 @@ def write_sitemap(stats):
     # Country pages carry today's readings; month pages change with the data.
     paths.extend((country + "/", latest) for country, _ in locations_by_country())
     paths.extend((month_path(i), latest) for i in range(12))
-    # The current year's moon page shows today's phase; other years are fixed.
+    # The moon home and current year pages show today's phase; other years are fixed.
     current, years = moon_years()
+    paths.append((MOON_HOME, latest))
     paths.extend((moon_path(y), latest if y == current else None) for y in years)
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
