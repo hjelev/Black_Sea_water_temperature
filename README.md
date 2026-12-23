@@ -71,6 +71,7 @@ The active pipeline (`locations.py`, `get_daily_temp.py`, `backfill.py`,
 ├── backfill.py                  # one-time historical backfill from Open-Meteo archive
 ├── build_site.py                # static site generator (templates + locations.py → docs/)
 │
+├── gallery_captions.json        # photo captions; captioned gallery pages are indexed
 ├── *_water_temp.csv             # one CSV per location (e.g. varna_water_temp.csv)
 ├── sea_water_temp.csv           # Burgas history (the original series)
 │

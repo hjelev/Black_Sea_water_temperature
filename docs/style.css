@@ -819,6 +819,7 @@ h2 + .tip, .best-month + .tip { margin-top: -0.5rem; }
     color: var(--text-muted);
     overflow-wrap: anywhere;
 }
+.gallery-title { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 0.15rem; }
 .gallery-caption a { color: var(--text-muted); text-decoration: none; }
 .gallery-caption a:hover { color: var(--accent); }
 .loc-map {
@@ -1382,3 +1383,29 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
 /* Static forecast table on the weather page. */
 .wx-table .month-table th:first-child,
 .wx-table .month-table td { white-space: nowrap; }
+
+/* Tabs between a town's pages: phones only, where the menu is collapsed. */
+.sub-tabs { display: none; }
+@media (max-width: 767px) {
+    .sub-tabs {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0 0.5rem;
+        border-bottom: 1px solid var(--line);
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tabs a {
+        flex: none;
+        padding: 0.75rem 0.7rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .sub-tabs a[aria-current] {
+        color: var(--text);
+        font-weight: 650;
+        box-shadow: inset 0 -2px var(--accent);
+    }
+}

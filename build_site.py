@@ -137,6 +137,15 @@ try:
 except (FileNotFoundError, ValueError):
     BATHING = {"year": None, "locations": {}}
 
+# Hand-written photo captions: {slug: {lang: {Commons file title: caption}}}.
+# A gallery page is only indexed in the languages it has captions for (chosen
+# from Search Console demand); the rest stay noindex, see gallery_langs().
+try:
+    with open(os.path.join(ROOT_DIR, "gallery_captions.json"), encoding="utf-8") as fh:
+        CAPTIONS = json.load(fh)
+except (FileNotFoundError, ValueError):
+    CAPTIONS = {}
+
 # Per-page SEO metadata, per language. {loc} = town name, {loc_in} = "in
 # <town>" as the language needs it (only Russian declines: "в Бургасе"),
 # {country} = country name, all in the page language; {year} = first data year.
@@ -278,10 +287,10 @@ PAGES = {
     "gallery.html": {
         "title": {
             "en": "Photos — {loc} Black Sea Coast",
-            "bg": "Снимки — {loc} на Черноморието",
-            "ru": "Фото — {loc}, побережье Черного моря",
+            "bg": "{loc} снимки — фотографии от Черноморието",
+            "ru": "{loc}: фото побережья Черного моря",
             "tr": "Fotoğraflar — {loc} Karadeniz Kıyısı",
-            "ro": "Fotografii — {loc}, litoralul Mării Negre",
+            "ro": "{loc}: poze și fotografii de pe litoralul Mării Negre",
         },
         "desc": {
             "en": ("Photos of {loc}, {country} on the Black Sea coast, sourced from "
@@ -296,9 +305,10 @@ PAGES = {
                    "Wikimedia Commons — plaje, port și priveliști la mare."),
         },
         "plotly": False,  # photo page has no charts; skip the ~1 MB Plotly bundle
-        # Hotlinked Commons thumbnails repeated in 5 languages: thin for search,
-        # so kept out of the index (links still followed) and the sitemap.
-        "noindex": True,
+        # Hotlinked Commons thumbnails repeated in 5 languages are thin for
+        # search, so only the languages with captions are indexed and listed in
+        # the sitemap (gallery_langs()); the others are noindex, follow.
+        "captioned_only": True,
     },
     "weather.html": {
         "title": {
@@ -587,10 +597,23 @@ def url_for(path, lang):
     return "{}{}/{}".format(BASE_URL, lang_prefix(lang), path)
 
 
-def hreflang_links(path):
-    """hreflang alternates for one page: every language + x-default (bg)."""
+def gallery_langs(slug):
+    """Languages in which a town's photo page is indexed."""
+    return tuple(l for l in LANGS if CAPTIONS.get(slug, {}).get(l))
+
+
+def indexed_langs(meta, slug):
+    """Languages in which a per-location page is indexed."""
+    return gallery_langs(slug) if meta.get("captioned_only") else LANGS
+
+
+def hreflang_links(path, langs=LANGS):
+    """hreflang alternates for one page: every indexed language + x-default
+    (bg). Nothing for a page that exists in the index in one language or none."""
+    if len(langs) < 2:
+        return ""
     lines = ['    <link rel="alternate" hreflang="{}" href="{}">\n'.format(
-        lang, escape(url_for(path, lang))) for lang in LANGS]
+        lang, escape(url_for(path, lang))) for lang in langs]
     lines.append('    <link rel="alternate" hreflang="x-default" href="{}">\n'.format(
         escape(url_for(path, DEFAULT_LANG))))
     return "".join(lines)
@@ -620,13 +643,14 @@ def og_image_url(name):
 
 
 def build_head(title, description, path, lang, structured=(), noindex=False,
-               robots=None, image=None):
+               robots=None, image=None, langs=LANGS):
     """Generated <head> shared by every page; the SEO fields and language vary.
 
     path is the language-neutral site path ('' for the hub, 'burgas/', ...);
     structured is a list of JSON-LD objects; noindex=True (the 404 page) drops
     canonical/hreflang/og tags, while robots adds a robots meta to an otherwise
-    normal page; image is the absolute og:image URL (1200x630) or None.
+    normal page; image is the absolute og:image URL (1200x630) or None; langs
+    are the languages the page is indexed in, for hreflang.
     Plotly is not loaded here: with_plotly() adds it at the end of <body>."""
     t = escape(title)
     d = escape(description)
@@ -656,7 +680,7 @@ def build_head(title, description, path, lang, structured=(), noindex=False,
                '{ld}').format(
                    robots=('    <meta name="robots" content="{}">\n'.format(robots)
                            if robots else ""),
-                   canonical=canonical, alternates=hreflang_links(path),
+                   canonical=canonical, alternates=hreflang_links(path, langs),
                    site=escape(TR[lang]["hub_h1"]),
                    title=t, desc=d, og_locale=OG_LOCALE[lang],
                    og_alternates="".join(
@@ -791,8 +815,29 @@ def photo_alt(title, town):
     return "{} — {}".format(text, town) if text else town
 
 
-def gallery_markup(images, town):
-    """Build the static grid of thumbnails + attribution for one location."""
+def gallery_ld(images, captions, url):
+    """schema.org ImageObjects (caption, author, license) of a photo page."""
+    out = []
+    for im in images:
+        page = im.get("page") or ""
+        artist = im.get("artist") or "Wikimedia Commons"
+        obj = {"@type": "ImageObject", "contentUrl": im.get("full") or im["thumb"],
+               "thumbnailUrl": im["thumb"], "creditText": artist + " / Wikimedia Commons",
+               "creator": {"@type": "Person", "name": artist}}
+        if captions.get(im.get("title")):
+            obj["caption"] = obj["name"] = captions[im["title"]]
+        if im.get("licenseUrl"):
+            obj["license"] = im["licenseUrl"]
+        if page:
+            obj["acquireLicensePage"] = page
+        out.append(obj)
+    return {"@context": "https://schema.org", "@type": "ImageGallery", "url": url,
+            "image": out}
+
+
+def gallery_markup(images, town, captions):
+    """Build the static grid of thumbnails, captions and attribution for one
+    location. captions maps Commons titles to text in the page language."""
     if not images:
         return ('<p class="gallery-empty" data-i18n="gal_none">'
                 'No photos found for this location yet.</p>')
@@ -804,7 +849,8 @@ def gallery_markup(images, town):
         thumb = escape(im["thumb"])
         full = escape(im.get("full") or im["thumb"])
         page = escape(im.get("page") or "")
-        title = escape(photo_alt(im.get("title") or "", town))
+        caption = captions.get(im.get("title"))
+        title = escape(caption or photo_alt(im.get("title") or "", town))
         w, h = im.get("w"), im.get("h")
         dims = ' width="{}" height="{}"'.format(w, h) if w and h else ""
         # Commons serves fixed thumbnail widths; offer the 960px one to
@@ -819,10 +865,12 @@ def gallery_markup(images, town):
             '<a class="gallery-link" href="{full}" data-full="{full}" '
             'data-page="{page}" data-artist="{artist}">'
             '<img src="{thumb}"{srcset} alt="{title}" loading="lazy"{dims}></a>'
-            '<figcaption class="gallery-caption">© {artist}{sep}{lic}</figcaption>'
+            '<figcaption class="gallery-caption">{caption}© {artist}{sep}{lic}</figcaption>'
             '</figure>'.format(
                 full=full, page=page, artist=artist, thumb=thumb, srcset=srcset,
-                title=title, dims=dims, sep=" · " if lic else "", lic=lic))
+                title=title, dims=dims, sep=" · " if lic else "", lic=lic,
+                caption='<span class="gallery-title">{}</span>'.format(escape(caption))
+                if caption else ""))
     return "\n".join(items)
 
 
@@ -1387,6 +1435,21 @@ PAGE_NAV_KEY = {
 }
 
 
+# Tabs between a town's pages, shown on phones where the menu is collapsed.
+SUB_TABS = (("index.html", "nav_dashboard"), ("weather.html", "nav_weather"),
+            ("gallery.html", "nav_gallery"), ("compare.html", "nav_compare"),
+            ("heatmap.html", "nav_heatmap"), ("stats.html", "nav_stats"))
+
+
+def sub_tabs_html(page_file, lang):
+    links = "".join('<a href="{}"{}>{}</a>'.format(
+        "./" if page == "index.html" else page,
+        ' aria-current="page"' if page == page_file else "", escape(TR[lang][key]))
+        for page, key in SUB_TABS)
+    return '<nav class="sub-tabs" aria-label="{}">{}</nav>\n'.format(
+        escape(TR[lang]["nav_menu"]), links)
+
+
 def breadcrumb_items(loc, lang, page_file):
     """[(name, absolute url)]: hub › country › town › page."""
     items = [(TR[lang]["crumb_home"], url_for("", lang)),
@@ -1593,6 +1656,8 @@ def write_location_pages(stats):
             os.makedirs(out_dir, exist_ok=True)
             for page_file, meta in PAGES.items():
                 path = site_path(slug, page_file)
+                langs = indexed_langs(meta, slug)
+                indexed = lang in langs
                 title, desc = page_meta(meta, loc, lang, st, wx)
                 crumbs = breadcrumb_items(loc, lang, page_file)
                 structured = [breadcrumb_ld(crumbs)]
@@ -1625,7 +1690,11 @@ def write_location_pages(stats):
                                 .replace("{wx_forecast}", weather_forecast_html(loc, lang, wx)))
                 if page_file == "gallery.html":
                     body = body.replace("{gallery}", gallery_markup(
-                        galleries.get(slug, []), loc_full(loc, lang)))
+                        galleries.get(slug, []), loc_full(loc, lang),
+                        CAPTIONS.get(slug, {}).get(lang, {})))
+                    if indexed and galleries.get(slug):
+                        structured.append(gallery_ld(galleries[slug], CAPTIONS[slug][lang],
+                                                     url_for(path, lang)))
                     body = (body.replace("{lat}", str(loc["lat"]))
                                 .replace("{lon}", str(loc["lon"])))
                 body = body.replace('<div class="container">',
@@ -1634,11 +1703,15 @@ def write_location_pages(stats):
                 # Nearby links go at the end of the main container.
                 body = CONTAINER_END_RE.sub(
                     lambda m: nearby_html(loc, lang, page_file, stats) + m.group(0), body, 1)
+                body = body.replace("</nav>\n", "</nav>\n" + sub_tabs_html(page_file, lang), 1)
                 body = prefix_links(body, lang)
                 if meta.get("plotly", True):
                     body = with_plotly(body)
                 head = build_head(title, desc, path, lang, structured=structured,
-                                  robots="noindex, follow" if meta.get("noindex") else None,
+                                  robots="noindex, follow" if not indexed else
+                                  "max-image-preview:large" if page_file == "gallery.html"
+                                  else None,
+                                  langs=langs if indexed else (),
                                   image=og_image_url(slug) or og_image_url("site"))
                 page = version_assets(
                     bake(head.replace("{slug}", slug) + body, lang, loc))
@@ -2758,16 +2831,20 @@ def write_sitemap(stats):
     dates = [st["date"][:10] for st in stats.values() if st]
     latest = max(dates) if dates else None
     paths = [("", latest)]
+    page_langs = {}   # indexed languages, where not all of them
     for loc in LOCATIONS:
         st = stats.get(loc["slug"])
         for page_file, meta in PAGES.items():
-            if meta.get("noindex"):
+            langs = indexed_langs(meta, loc["slug"])
+            if not langs:
                 continue
             lastmod = st["date"][:10] if st and page_file in DATA_PAGES else None
             if page_file == "weather.html":
                 wx = load_weather(loc["slug"])
                 lastmod = wx["updated"][:10] if wx else None
-            paths.append((site_path(loc["slug"], page_file), lastmod))
+            path = site_path(loc["slug"], page_file)
+            paths.append((path, lastmod))
+            page_langs[path] = langs
     paths.append(("compare-locations.html", latest))
     # Country pages carry today's readings; month pages change with the data.
     paths.extend((country + "/", latest) for country, _ in locations_by_country())
@@ -2782,11 +2859,14 @@ def write_sitemap(stats):
              '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     count = 0
     for path, lastmod in paths:
+        langs = page_langs.get(path, LANGS)
         alternates = ['    <xhtml:link rel="alternate" hreflang="{}" href="{}"/>'.format(
-            lang, escape(url_for(path, lang))) for lang in LANGS]
+            lang, escape(url_for(path, lang))) for lang in langs]
         alternates.append('    <xhtml:link rel="alternate" hreflang="x-default" href="{}"/>'
                           .format(escape(url_for(path, DEFAULT_LANG))))
-        for lang in LANGS:
+        if len(langs) < 2:
+            alternates = []
+        for lang in langs:
             count += 1
             lines.append("  <url>")
             lines.append("    <loc>{}</loc>".format(escape(url_for(path, lang))))

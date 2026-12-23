@@ -128,5 +128,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSwitcher();
     renderNavToggle();
     updateNavCollapse();
+    // Bring the current page's tab into view (phones; the row scrolls sideways).
+    const tab = document.querySelector('.sub-tabs [aria-current]');
+    if (tab) tab.parentNode.scrollLeft = tab.offsetLeft - (tab.parentNode.clientWidth - tab.offsetWidth) / 2;
     window.addEventListener('resize', scheduleNavCollapse);
 });
