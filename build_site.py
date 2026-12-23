@@ -308,20 +308,29 @@ PAGES = {
             "tr": "{loc} Hava Durumu Tahmini",
             "ro": "Prognoza meteo — {loc}",
         },
+        # Used while docs/weather/<slug>.json is fresh; {air} = current air
+        # temperature, {temp} = latest sea reading.
+        "title_live": {
+            "en": "Weather in {loc} Today: {air}°C, Sea {temp}°C — 5-Day Forecast",
+            "bg": "Времето в {loc} днес: {air}°C, море {temp}°C — прогноза за 5 дни",
+            "ru": "Погода {loc_in} сегодня: {air}°C, море {temp}°C — прогноз на 5 дней",
+            "tr": "{loc} Hava Durumu: {air}°C, Deniz {temp}°C — 5 Günlük Tahmin",
+            "ro": "Vremea la {loc} azi: {air}°C, marea {temp}°C — prognoza pe 5 zile",
+        },
         "desc": {
             "en": ("Air temperature, UV index and wind speed for {loc}, {country} — "
-                   "last 5 days and a 5-day forecast, updated hourly."),
+                   "last 5 days and a 5-day forecast, updated several times a day."),
             "bg": ("Температура на въздуха, UV индекс и скорост на вятъра за {loc}, "
                    "{country} — последните 5 дни и прогноза за 5 дни, обновявани "
-                   "всеки час."),
+                   "няколко пъти на ден."),
             "ru": ("Температура воздуха, УФ-индекс и скорость ветра {loc_in} "
                    "({country}) — последние 5 дней и прогноз на 5 дней, обновляется "
-                   "каждый час."),
+                   "несколько раз в день."),
             "tr": ("{loc} ({country}) için hava sıcaklığı, UV indeksi ve rüzgâr hızı — "
-                   "son 5 gün ve 5 günlük tahmin, saatlik güncellenir."),
+                   "son 5 gün ve 5 günlük tahmin, günde birkaç kez güncellenir."),
             "ro": ("Temperatura aerului, indicele UV și viteza vântului la {loc}, "
                    "{country} — ultimele 5 zile și prognoza pe 5 zile, actualizate "
-                   "din oră în oră."),
+                   "de mai multe ori pe zi."),
         },
         "plotly": True,   # air-vs-sea + hourly charts
     },
@@ -1463,16 +1472,113 @@ def out_dir_for(lang, *parts):
     return os.path.join(base, *parts)
 
 
-def page_meta(meta, loc, lang, st):
+def page_meta(meta, loc, lang, st, wx=None):
     """(title, description) for one per-location page. The dashboard uses the
     *_live variants carrying the latest reading when there is data."""
     fields = dict(loc=loc_name(loc, lang), loc_in=loc_in(loc, lang),
                   country=country_name(loc, lang), year=loc["start_date"][:4])
     title_t, desc_t = meta["title"][lang], meta["desc"][lang]
-    if st and "title_live" in meta:
+    live = st and "title_live" in meta
+    if live and "{air}" in meta["title_live"][lang]:
+        live = wx is not None
+        if live:
+            fields["air"] = fmt_int(wx["current"]["temp"])
+    if live:
         fields.update(temp=fmt_temp(st["temp"]), date=fmt_date(st["date"], lang))
-        title_t, desc_t = meta["title_live"][lang], meta["desc_live"][lang]
+        title_t = meta["title_live"][lang]
+        desc_t = meta.get("desc_live", meta["desc"])[lang]
     return title_t.format(**fields), desc_t.format(**fields)
+
+
+# Older weather files are not baked in: "today" would be wrong.
+WEATHER_MAX_AGE_HOURS = 36
+
+
+def load_weather(slug):
+    """docs/weather/<slug>.json (written by get_weather_data.py), or None when
+    it is missing, incomplete or too old to present as today's weather."""
+    try:
+        with open(os.path.join(DOCS_DIR, "weather", slug + ".json"), encoding="utf-8") as fh:
+            wx = json.load(fh)
+        updated = datetime.datetime.strptime(wx["updated"], "%Y-%m-%dT%H:%M:%SZ")
+    except (OSError, ValueError, KeyError):
+        return None
+    age = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - updated
+    current = wx.get("current") or {}
+    if age > datetime.timedelta(hours=WEATHER_MAX_AGE_HOURS) or current.get("temp") is None:
+        return None
+    return wx
+
+
+def fmt_int(value):
+    """Rounded like Math.round() in the page scripts (halves up, no '-0')."""
+    return "–" if value is None else str(int(math.floor(value + 0.5)))
+
+
+def weather_cond(code, lang):
+    """Translated condition; Python twin of weatherCondKey() in data.js."""
+    if code is None:
+        return "–"
+    names = {0: "clear", 1: "mainly_clear", 2: "partly_cloudy", 3: "overcast",
+             45: "fog", 48: "fog", 51: "drizzle", 53: "drizzle", 55: "drizzle",
+             56: "freezing_rain", 57: "freezing_rain", 61: "rain", 63: "rain",
+             65: "rain", 66: "freezing_rain", 67: "freezing_rain", 71: "snow",
+             73: "snow", 75: "snow", 77: "snow", 80: "showers", 81: "showers",
+             82: "showers", 85: "snow", 86: "snow", 95: "thunder", 96: "thunder",
+             99: "thunder"}
+    return TR[lang]["wx_" + names.get(code, "partly_cloudy")]
+
+
+def forecast_days(wx):
+    """Daily rows from the day the file was written onwards."""
+    return [d for d in wx.get("days") or [] if d["date"] >= wx["updated"][:10]]
+
+
+def weather_summary_html(loc, lang, st, wx):
+    """Lead paragraph of weather.html: current conditions as plain text, or
+    the generic subtitle when there is no fresh weather file."""
+    if not wx:
+        return '<p class="subtitle" data-i18n="weather_subtitle"></p>'
+    c = wx["current"]
+    cond = weather_cond(c.get("code"), lang)
+    text = tr_fmt(lang, "seo_wx_now", location=loc_full(loc, lang),
+                  location_in=loc_in_full(loc, lang), date=fmt_date(wx["updated"], lang),
+                  cond=cond[:1].lower() + cond[1:], air=fmt_int(c["temp"]),
+                  feels=fmt_int(c.get("feels_like")), wind=fmt_int(c.get("wind")))
+    days = forecast_days(wx)
+    if days and days[0]["temp_min"] is not None and days[0]["temp_max"] is not None:
+        text += " " + tr_fmt(lang, "seo_wx_today", min=fmt_int(days[0]["temp_min"]),
+                             max=fmt_int(days[0]["temp_max"]))
+    if st:
+        text += " " + tr_fmt(lang, "seo_wx_sea", sea=fmt_temp(st["temp"]))
+    return '<p class="subtitle">{}</p>'.format(escape(text))
+
+
+def weather_forecast_html(loc, lang, wx):
+    """Static day-by-day table (air, wind, UV, sea, waves) for weather.html."""
+    days = forecast_days(wx) if wx else []
+    if not days:
+        return ""
+    sea = {d["date"]: d for d in (wx.get("marine") or {}).get("days", [])}
+    rows = []
+    for d in days:
+        date = datetime.datetime.strptime(d["date"], "%Y-%m-%d")
+        s = sea.get(d["date"], {})
+        sst, wave = s.get("sst"), s.get("wave_max")
+        cells = [weather_cond(d["code"], lang),
+                 "{}° / {}°".format(fmt_int(d["temp_max"]), fmt_int(d["temp_min"])),
+                 "{} km/h".format(fmt_int(d["wind_max"])), fmt_int(d["uv_max"]),
+                 "–" if sst is None else fmt_temp(sst) + "°C",
+                 "–" if wave is None else fmt_temp(wave) + " m"]
+        rows.append('            <tr><th scope="row">{}, {}</th>{}</tr>'.format(
+            TR[lang]["seo_weekdays"][date.weekday()], escape(day_month(d["date"][5:], lang)),
+            "".join("<td>{}</td>".format(escape(c)) for c in cells)))
+    names = dict(location=loc_full(loc, lang), location_in=loc_in_full(loc, lang))
+    return table_section(
+        "wx-table", tr_fmt(lang, "seo_wx_h2", **names), TR[lang]["seo_wx_note"],
+        [escape(TR[lang][k]) for k in ("seo_wx_day", "seo_wx_cond", "seo_wx_air",
+                                       "weather_wind", "weather_uv_index",
+                                       "weather_sea", "seo_wx_waves")], rows)
 
 
 def write_location_pages(stats):
@@ -1481,12 +1587,13 @@ def write_location_pages(stats):
     for loc in LOCATIONS:
         slug = loc["slug"]
         st = stats.get(slug)
+        wx = load_weather(slug)
         for lang in LANGS:
             out_dir = out_dir_for(lang, slug)
             os.makedirs(out_dir, exist_ok=True)
             for page_file, meta in PAGES.items():
                 path = site_path(slug, page_file)
-                title, desc = page_meta(meta, loc, lang, st)
+                title, desc = page_meta(meta, loc, lang, st, wx)
                 crumbs = breadcrumb_items(loc, lang, page_file)
                 structured = [breadcrumb_ld(crumbs)]
                 body = bodies[page_file].replace("{lockey}", i18n_key(slug)[4:])
@@ -1513,6 +1620,9 @@ def write_location_pages(stats):
                     body = body.replace("{seo_content}", heatmap_content_html(loc, lang, st))
                 if page_file == "compare.html":
                     body = body.replace("{seo_content}", compare_content_html(loc, lang, st))
+                if page_file == "weather.html":
+                    body = (body.replace("{wx_summary}", weather_summary_html(loc, lang, st, wx))
+                                .replace("{wx_forecast}", weather_forecast_html(loc, lang, wx)))
                 if page_file == "gallery.html":
                     body = body.replace("{gallery}", gallery_markup(
                         galleries.get(slug, []), loc_full(loc, lang)))
@@ -1638,11 +1748,13 @@ SITE_NAV = """<nav class="nav">
     <div class="nav-inner">
         <a class="nav-brand" href="/" data-i18n="nav_brand">Black Sea Temp</a>
         <ul class="nav-links">
-            <li><a href="/burgas/" data-i18n="nav_dashboard">Dashboard</a></li>
-            <li><a href="/burgas/compare.html" data-i18n="nav_compare">Compare Years</a></li>
-            <li><a href="/burgas/heatmap.html" data-i18n="nav_heatmap">Heatmap</a></li>
-            <li><a href="/burgas/stats.html" data-i18n="nav_stats">Statistics</a></li>
-            <li><a href="/burgas/gallery.html" data-i18n="nav_gallery">Photos</a></li>
+            <li><a href="/#map" data-i18n="nav_map">Map</a></li>
+            <li><a href="/bulgaria/" data-i18n="country_bulgaria">Bulgaria</a></li>
+            <li><a href="/turkey/" data-i18n="country_turkey">Turkey</a></li>
+            <li><a href="/romania/" data-i18n="country_romania">Romania</a></li>
+            <li><a href="/ukraine/" data-i18n="country_ukraine">Ukraine</a></li>
+            <li><a href="/georgia/" data-i18n="country_georgia">Georgia</a></li>
+            <li><a href="/russia/" data-i18n="country_russia">Russia</a></li>
             <li><a href="/compare-locations.html" data-i18n="nav_comparelocations">Compare Locations</a></li>
             <li><a href="/moon-phases/" data-i18n="nav_moon">Moon Phases</a></li>
         </ul>
@@ -2556,8 +2668,7 @@ def write_compare_locations():
 
 
 # Per-location pages whose rendered content follows the data (lastmod = date of
-# the latest reading). Gallery and weather pages are left without a lastmod:
-# their HTML doesn't change with the sea temperature data.
+# the latest reading). Weather pages use the date of their weather file.
 DATA_PAGES = ("index.html", "compare.html", "heatmap.html", "stats.html")
 
 
@@ -2577,6 +2688,9 @@ def write_sitemap(stats):
             if meta.get("noindex"):
                 continue
             lastmod = st["date"][:10] if st and page_file in DATA_PAGES else None
+            if page_file == "weather.html":
+                wx = load_weather(loc["slug"])
+                lastmod = wx["updated"][:10] if wx else None
             paths.append((site_path(loc["slug"], page_file), lastmod))
     paths.append(("compare-locations.html", latest))
     # Country pages carry today's readings; month pages change with the data.

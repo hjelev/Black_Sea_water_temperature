@@ -96,8 +96,8 @@ The active pipeline (`locations.py`, `get_daily_temp.py`, `backfill.py`,
 │
 ├── .github/workflows/
 │   ├── update-temp.yml          # runs get_daily_temp.py every 2 hours
-│   └── update-weather.yml       # runs get_weather_data.py hourly (weather,
-│                                #   waves + sea forecast, air quality/pollen)
+│   └── update-weather.yml       # runs get_weather_data.py (weather, waves + sea
+│                                #   forecast, air quality) and build_site.py
 │
 └── (legacy) main.py, get_all.py, daily_air_temp.py, get_daily_temp.sh
 ```

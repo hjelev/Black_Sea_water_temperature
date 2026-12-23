@@ -335,7 +335,8 @@ const I18N = {
       "Capricorn",
       "Aquarius",
       "Pisces"
-    ]
+    ],
+    "nav_map": "Map"
   }
 };
 const LANG_INFO = [{"code": "bg", "flag": "🇧🇬", "label": "Български", "locale": "bg-BG"}, {"code": "en", "flag": "🇬🇧", "label": "English", "locale": "en-US"}, {"code": "ru", "flag": "🇷🇺", "label": "Русский", "locale": "ru-RU"}, {"code": "tr", "flag": "🇹🇷", "label": "Türkçe", "locale": "tr-TR"}, {"code": "ro", "flag": "🇷🇴", "label": "Română", "locale": "ro-RO"}];

@@ -2,11 +2,17 @@ name: Update weather data
 
 on:
   schedule:
-    - cron: "0 * * * *"  # every hour (UTC)
+    # Off the full hour, when GitHub delays or drops scheduled runs the most.
+    - cron: "23 * * * *"  # hourly (UTC); in practice several times a day
   workflow_dispatch:        # allow manual runs
 
 permissions:
   contents: write
+
+# Both data workflows rebuild docs/, so they must not run at the same time.
+concurrency:
+  group: site-data
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -14,6 +20,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Branch tip, not the commit from when the run was queued.
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -23,9 +32,17 @@ jobs:
       - name: Collect weather data
         run: python3 get_weather_data.py
 
+      # The weather pages carry the forecast and current conditions as text.
+      - name: Rebuild site
+        run: python3 build_site.py
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/weather/*.json
-          git diff --staged --quiet || (git commit -m "hourly weather update" && git push)
+          git add docs/
+          if ! git diff --staged --quiet; then
+            git commit -m "hourly weather update"
+            git pull --rebase
+            git push
+          fi

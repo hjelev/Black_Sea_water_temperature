@@ -129,7 +129,7 @@ const I18N = {
     "gal_none": "Для этого места пока нет фотографий.",
     "gal_commons": "Открыть на Wikimedia Commons",
     "gal_map": "{location} на карте",
-    "weather_h1": "Погода — {location}",
+    "weather_h1": "Погода {location_in}",
     "weather_subtitle": "Температура воздуха, УФ-индекс и ветер — {location}",
     "weather_today": "Сегодня",
     "weather_uv": "УФ",
@@ -335,7 +335,8 @@ const I18N = {
       "Козерог",
       "Водолей",
       "Рыбы"
-    ]
+    ],
+    "nav_map": "Карта"
   }
 };
 const LANG_INFO = [{"code": "bg", "flag": "🇧🇬", "label": "Български", "locale": "bg-BG"}, {"code": "en", "flag": "🇬🇧", "label": "English", "locale": "en-US"}, {"code": "ru", "flag": "🇷🇺", "label": "Русский", "locale": "ru-RU"}, {"code": "tr", "flag": "🇹🇷", "label": "Türkçe", "locale": "tr-TR"}, {"code": "ro", "flag": "🇷🇴", "label": "Română", "locale": "ro-RO"}];

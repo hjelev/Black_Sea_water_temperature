@@ -89,7 +89,8 @@ loadData().then(records => {
     document.getElementById('stats-title').textContent =
         bgPrepositions(t('dash_stats_title')
             .replace('{location}', locationName())
-            .replace('{date}', `${String(month).padStart(2,'0')}/${String(day).padStart(2,'0')}`));
+            .replace('{date}', new Date(Date.UTC(maxYear, month - 1, day)).toLocaleDateString(
+                getLocale(), { day: 'numeric', month: 'long', timeZone: 'UTC' })));
     for (let i = 0; i < 5; i++) {
         const year = maxYear - i;
         const dayRecs = records.filter(r => r.year === year && r.month === month && r.day === day);

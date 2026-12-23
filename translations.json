@@ -585,7 +585,17 @@
     "seo_moon_faq_super_none": "No full moon in {year} comes closer than 360,000 km; the closest is on {date} ({dist}).",
     "seo_moon_faq_tz_q": "Which time zone are the times in?",
     "seo_moon_faq_tz_a": "All times on this page are in {tz}. The table of the year's phases switches to your device's time zone once the page loads.",
-    "seo_moon_method": "How it is calculated: the phase instants follow Jean Meeus, Astronomical Algorithms (ch. 49), accurate to well under a minute; the Moon's position, illumination, distance, rise and set follow ch. 47, 48 and 15 (to about a minute); eclipses use ch. 54 and the geometry of the Earth's shadow (Danjon's method)."
+    "seo_moon_method": "How it is calculated: the phase instants follow Jean Meeus, Astronomical Algorithms (ch. 49), accurate to well under a minute; the Moon's position, illumination, distance, rise and set follow ch. 47, 48 and 15 (to about a minute); eclipses use ch. 54 and the geometry of the Earth's shadow (Danjon's method).",
+    "nav_map": "Map",
+    "seo_wx_now": "Weather in {location} on {date}: {cond}, {air}°C, feels like {feels}°C, wind {wind} km/h.",
+    "seo_wx_today": "Expected today: {min} to {max}°C.",
+    "seo_wx_sea": "The sea water is {sea}°C.",
+    "seo_wx_h2": "5-day weather and sea forecast for {location}",
+    "seo_wx_note": "Highest and lowest air temperature, strongest wind, peak UV index, average sea temperature and highest waves for each day.",
+    "seo_wx_day": "Day",
+    "seo_wx_cond": "Conditions",
+    "seo_wx_air": "Air",
+    "seo_wx_waves": "Waves"
   },
   "bg": {
     "title_dashboard": "Температура на водата в Черно море",
@@ -1173,7 +1183,17 @@
     "seo_moon_faq_super_none": "През {year} г. няма пълнолуние по-близо от 360 000 км; най-близкото е на {date} ({dist}).",
     "seo_moon_faq_tz_q": "В какво време са дадени часовете?",
     "seo_moon_faq_tz_a": "Всички часове на страницата са в {tz}. Таблицата с фазите за годината се показва в часовата зона на вашето устройство, след като страницата се зареди.",
-    "seo_moon_method": "Как е изчислено: моментите на фазите са по алгоритмите на Жан Меес („Astronomical Algorithms“, гл. 49) с точност под минута; положението, осветеността, разстоянието, изгревът и залезът на Луната — по гл. 47, 48 и 15 (с точност около минута); затъмненията — по гл. 54 и геометрията на земната сянка (метод на Данжон)."
+    "seo_moon_method": "Как е изчислено: моментите на фазите са по алгоритмите на Жан Меес („Astronomical Algorithms“, гл. 49) с точност под минута; положението, осветеността, разстоянието, изгревът и залезът на Луната — по гл. 47, 48 и 15 (с точност около минута); затъмненията — по гл. 54 и геометрията на земната сянка (метод на Данжон).",
+    "nav_map": "Карта",
+    "seo_wx_now": "Времето в {location} на {date}: {cond}, {air}°C, усеща се като {feels}°C, вятър {wind} км/ч.",
+    "seo_wx_today": "Очаквано днес: от {min} до {max}°C.",
+    "seo_wx_sea": "Морската вода е {sea}°C.",
+    "seo_wx_h2": "Прогноза за времето и морето за 5 дни — {location}",
+    "seo_wx_note": "Най-висока и най-ниска температура на въздуха, най-силен вятър, максимален UV индекс, средна температура на морето и най-високи вълни за всеки ден.",
+    "seo_wx_day": "Ден",
+    "seo_wx_cond": "Време",
+    "seo_wx_air": "Въздух",
+    "seo_wx_waves": "Вълни"
   },
   "ru": {
     "title_dashboard": "Температура воды в Черном море",
@@ -1370,7 +1390,7 @@
     "gal_none": "Для этого места пока нет фотографий.",
     "gal_commons": "Открыть на Wikimedia Commons",
     "gal_map": "{location} на карте",
-    "weather_h1": "Погода — {location}",
+    "weather_h1": "Погода {location_in}",
     "weather_subtitle": "Температура воздуха, УФ-индекс и ветер — {location}",
     "weather_today": "Сегодня",
     "weather_uv": "УФ",
@@ -1761,7 +1781,17 @@
     "seo_moon_faq_super_none": "В {year} году нет полнолуний ближе 360 000 км; ближайшее — {date} ({dist}).",
     "seo_moon_faq_tz_q": "В каком часовом поясе указано время?",
     "seo_moon_faq_tz_a": "Всё время на странице {tz}. Таблица фаз за год после загрузки страницы показывается в часовом поясе вашего устройства.",
-    "seo_moon_method": "Как это рассчитано: моменты фаз — по алгоритмам Жана Мееуса («Astronomical Algorithms», гл. 49) с точностью лучше минуты; положение, освещённость, расстояние, восход и заход Луны — по гл. 47, 48 и 15 (с точностью около минуты); затмения — по гл. 54 и геометрии земной тени (метод Данжона)."
+    "seo_moon_method": "Как это рассчитано: моменты фаз — по алгоритмам Жана Мееуса («Astronomical Algorithms», гл. 49) с точностью лучше минуты; положение, освещённость, расстояние, восход и заход Луны — по гл. 47, 48 и 15 (с точностью около минуты); затмения — по гл. 54 и геометрии земной тени (метод Данжона).",
+    "nav_map": "Карта",
+    "seo_wx_now": "Погода {location_in} на {date}: {cond}, {air}°C, ощущается как {feels}°C, ветер {wind} км/ч.",
+    "seo_wx_today": "Сегодня ожидается от {min} до {max}°C.",
+    "seo_wx_sea": "Температура воды в море — {sea}°C.",
+    "seo_wx_h2": "Прогноз погоды и моря на 5 дней — {location}",
+    "seo_wx_note": "Максимальная и минимальная температура воздуха, самый сильный ветер, максимальный УФ-индекс, средняя температура моря и наибольшая высота волн за каждый день.",
+    "seo_wx_day": "День",
+    "seo_wx_cond": "Погода",
+    "seo_wx_air": "Воздух",
+    "seo_wx_waves": "Волны"
   },
   "tr": {
     "title_dashboard": "Karadeniz Deniz Suyu Sıcaklığı",
@@ -1958,7 +1988,7 @@
     "gal_none": "Bu konum için henüz fotoğraf bulunamadı.",
     "gal_commons": "Wikimedia Commons'ta görüntüle",
     "gal_map": "Haritada {location}",
-    "weather_h1": "Hava Durumu — {location}",
+    "weather_h1": "{location} Hava Durumu",
     "weather_subtitle": "Hava sıcaklığı, UV indeksi ve rüzgâr — {location}",
     "weather_today": "Bugün",
     "weather_uv": "UV",
@@ -2349,7 +2379,17 @@
     "seo_moon_faq_super_none": "{year} yılında 360.000 km'den yakın dolunay yok; en yakını {date} ({dist}).",
     "seo_moon_faq_tz_q": "Saatler hangi saat dilimine göre?",
     "seo_moon_faq_tz_a": "Bu sayfadaki tüm saatler {tz}. Yıllık evre tablosu, sayfa yüklendikten sonra cihazınızın saat dilimine göre gösterilir.",
-    "seo_moon_method": "Nasıl hesaplandı: evre anları Jean Meeus'un Astronomical Algorithms kitabına (bölüm 49) göre bir dakikadan daha iyi doğrulukla; Ay'ın konumu, aydınlanması, uzaklığı, doğuşu ve batışı bölüm 47, 48 ve 15'e göre (yaklaşık bir dakika doğrulukla); tutulmalar ise bölüm 54'e ve Dünya'nın gölgesinin geometrisine (Danjon yöntemi) göre hesaplanmıştır."
+    "seo_moon_method": "Nasıl hesaplandı: evre anları Jean Meeus'un Astronomical Algorithms kitabına (bölüm 49) göre bir dakikadan daha iyi doğrulukla; Ay'ın konumu, aydınlanması, uzaklığı, doğuşu ve batışı bölüm 47, 48 ve 15'e göre (yaklaşık bir dakika doğrulukla); tutulmalar ise bölüm 54'e ve Dünya'nın gölgesinin geometrisine (Danjon yöntemi) göre hesaplanmıştır.",
+    "nav_map": "Harita",
+    "seo_wx_now": "{location} hava durumu ({date}): {cond}, {air}°C, hissedilen {feels}°C, rüzgâr {wind} km/sa.",
+    "seo_wx_today": "Bugün beklenen: en düşük {min}°C, en yüksek {max}°C.",
+    "seo_wx_sea": "Deniz suyu sıcaklığı {sea}°C.",
+    "seo_wx_h2": "{location} 5 günlük hava ve deniz tahmini",
+    "seo_wx_note": "Her gün için en yüksek ve en düşük hava sıcaklığı, en kuvvetli rüzgâr, en yüksek UV indeksi, ortalama deniz sıcaklığı ve en yüksek dalga.",
+    "seo_wx_day": "Gün",
+    "seo_wx_cond": "Hava",
+    "seo_wx_air": "Sıcaklık",
+    "seo_wx_waves": "Dalga"
   },
   "ro": {
     "title_dashboard": "Temperatura apei Mării Negre",
@@ -2937,6 +2977,16 @@
     "seo_moon_faq_super_none": "În {year} nu există lună plină mai aproape de 360.000 km; cea mai apropiată este pe {date} ({dist}).",
     "seo_moon_faq_tz_q": "În ce fus orar sunt orele?",
     "seo_moon_faq_tz_a": "Toate orele de pe pagină sunt în {tz}. Tabelul fazelor din an se afișează în fusul orar al dispozitivului dvs. după încărcarea paginii.",
-    "seo_moon_method": "Cum este calculat: momentele fazelor urmează algoritmii lui Jean Meeus („Astronomical Algorithms”, cap. 49), cu o precizie mult sub un minut; poziția, iluminarea, distanța, răsăritul și apusul Lunii urmează cap. 47, 48 și 15 (cu precizie de circa un minut); eclipsele, cap. 54 și geometria umbrei Pământului (metoda Danjon)."
+    "seo_moon_method": "Cum este calculat: momentele fazelor urmează algoritmii lui Jean Meeus („Astronomical Algorithms”, cap. 49), cu o precizie mult sub un minut; poziția, iluminarea, distanța, răsăritul și apusul Lunii urmează cap. 47, 48 și 15 (cu precizie de circa un minut); eclipsele, cap. 54 și geometria umbrei Pământului (metoda Danjon).",
+    "nav_map": "Hartă",
+    "seo_wx_now": "Vremea la {location} pe {date}: {cond}, {air}°C, se simte ca {feels}°C, vânt {wind} km/h.",
+    "seo_wx_today": "Azi se așteaptă între {min} și {max}°C.",
+    "seo_wx_sea": "Apa mării are {sea}°C.",
+    "seo_wx_h2": "Prognoza meteo și a mării pe 5 zile — {location}",
+    "seo_wx_note": "Temperatura maximă și minimă a aerului, cel mai puternic vânt, indicele UV maxim, temperatura medie a mării și cele mai înalte valuri pentru fiecare zi.",
+    "seo_wx_day": "Ziua",
+    "seo_wx_cond": "Vremea",
+    "seo_wx_air": "Aer",
+    "seo_wx_waves": "Valuri"
   }
 }

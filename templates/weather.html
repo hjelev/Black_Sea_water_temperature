@@ -31,7 +31,7 @@
 
 <div class="container">
     <h1 data-i18n="weather_h1">Weather</h1>
-    <p class="subtitle" data-i18n="weather_subtitle">Air temperature, UV index and wind — Burgas, Bulgaria</p>
+    {wx_summary}
 
     <h2 data-i18n="weather_now">Right now</h2>
     <div id="wx-now" class="wx-now"><p class="loading">…</p></div>
@@ -41,6 +41,8 @@
 
     <h2 data-i18n="weather_10day">10-day overview</h2>
     <div id="wx-days" class="wx-days"></div>
+
+{wx_forecast}
 
     <h2 data-i18n="weather_air_vs_sea">Air vs sea temperature</h2>
     <div id="wx-air-sea" class="chart"></div>

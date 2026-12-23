@@ -201,6 +201,7 @@ button, input, select { font: inherit; }
 
 /* Hub (root) map */
 #map {
+    scroll-margin-top: 110px; /* clear the sticky nav for /#map links */
     width: 100%;
     height: clamp(340px, 60vh, 600px);
     border-radius: var(--radius);
@@ -1372,3 +1373,7 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
 }
+
+/* Static forecast table on the weather page. */
+.wx-table .month-table th:first-child,
+.wx-table .month-table td { white-space: nowrap; }

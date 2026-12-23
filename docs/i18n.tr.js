@@ -129,7 +129,7 @@ const I18N = {
     "gal_none": "Bu konum için henüz fotoğraf bulunamadı.",
     "gal_commons": "Wikimedia Commons'ta görüntüle",
     "gal_map": "Haritada {location}",
-    "weather_h1": "Hava Durumu — {location}",
+    "weather_h1": "{location} Hava Durumu",
     "weather_subtitle": "Hava sıcaklığı, UV indeksi ve rüzgâr — {location}",
     "weather_today": "Bugün",
     "weather_uv": "UV",
@@ -335,7 +335,8 @@ const I18N = {
       "Oğlak",
       "Kova",
       "Balık"
-    ]
+    ],
+    "nav_map": "Harita"
   }
 };
 const LANG_INFO = [{"code": "bg", "flag": "🇧🇬", "label": "Български", "locale": "bg-BG"}, {"code": "en", "flag": "🇬🇧", "label": "English", "locale": "en-US"}, {"code": "ru", "flag": "🇷🇺", "label": "Русский", "locale": "ru-RU"}, {"code": "tr", "flag": "🇹🇷", "label": "Türkçe", "locale": "tr-TR"}, {"code": "ro", "flag": "🇷🇴", "label": "Română", "locale": "ro-RO"}];

@@ -8,12 +8,20 @@ on:
 permissions:
   contents: write
 
+# Both data workflows rebuild docs/, so they must not run at the same time.
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Branch tip, not the commit from when the run was queued.
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
