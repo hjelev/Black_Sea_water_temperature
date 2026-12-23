@@ -78,9 +78,7 @@ The active pipeline (`locations.py`, `get_daily_temp.py`, `backfill.py`,
 │
 ├── templates/                   # page templates used by build_site.py
 │   ├── index.html               #   per-location dashboard
-│   ├── compare.html             #   year-over-year comparison
-│   ├── heatmap.html             #   monthly heatmap
-│   ├── stats.html               #   records & statistics
+│   ├── history.html             #   year comparison, monthly averages, records
 │   └── compare-locations.html   #   cross-location overlay (global page)
 │
 ├── docs/                        # generated static site, served by GitHub Pages

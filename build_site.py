@@ -208,83 +208,32 @@ PAGES = {
         },
         "plotly": False,  # charts are below the fold: lazyChart() in data.js
     },
-    "compare.html": {
+    "history.html": {
         "title": {
-            "en": "Compare Years — {loc} Black Sea Water Temperature",
-            "bg": "Сравнение по години — температура на водата в {loc}",
-            "ru": "Сравнение по годам — температура воды {loc_in}",
-            "tr": "Yılları Karşılaştır — {loc} Deniz Suyu Sıcaklığı",
-            "ro": "Comparație pe ani — temperatura apei la {loc}",
+            "en": "{loc} Sea Temperature by Year and Month — History & Records",
+            "bg": "Температура на водата в {loc} по години и месеци — рекорди",
+            "ru": "Температура воды {loc_in} по годам и месяцам — рекорды",
+            "tr": "{loc} Deniz Suyu Sıcaklığı — Yıllara ve Aylara Göre, Rekorlar",
+            "ro": "Temperatura apei la {loc} pe ani și luni — istoric și recorduri",
         },
         "desc": {
-            "en": ("Compare Black Sea water temperature at {loc}, {country} across "
-                   "years on a Jan–Dec axis to spot seasonal patterns and warming "
-                   "trends."),
-            "bg": ("Сравнете температурата на морската вода в Черно море при "
-                   "{loc}, {country} по години върху ос януари–декември, за да "
-                   "откриете сезонни модели и тенденции на затопляне."),
-            "ru": ("Сравните температуру воды в Черном море {loc_in} ({country}) по "
-                   "годам на оси январь–декабрь, чтобы увидеть сезонные закономерности "
-                   "и тенденции потепления."),
-            "tr": ("{loc} ({country}) Karadeniz su sıcaklığını yıllar arasında "
-                   "Ocak–Aralık ekseninde karşılaştırın; mevsimsel örüntüleri ve "
-                   "ısınma eğilimlerini görün."),
-            "ro": ("Comparați temperatura apei Mării Negre la {loc}, {country} de la "
-                   "an la an, pe o axă ianuarie–decembrie, pentru a observa tiparele "
-                   "sezoniere și tendințele de încălzire."),
+            "en": ("Black Sea water temperature history at {loc}, {country} since {year}: "
+                   "compare years, average for every month, hottest and coldest readings "
+                   "and the long-term trend."),
+            "bg": ("История на температурата на морската вода в {loc}, {country} от {year} г.: "
+                   "сравнение по години, средна температура за всеки месец, най-високи и "
+                   "най-ниски стойности и дългосрочна тенденция."),
+            "ru": ("История температуры воды в Черном море {loc_in} ({country}) с {year} г.: "
+                   "сравнение по годам, средняя за каждый месяц, самые высокие и низкие "
+                   "значения и долгосрочный тренд."),
+            "tr": ("{loc} ({country}) deniz suyu sıcaklığı geçmişi, {year} yılından bu yana: "
+                   "yılların karşılaştırması, her ayın ortalaması, en sıcak ve en soğuk "
+                   "ölçümler ve uzun vadeli eğilim."),
+            "ro": ("Istoricul temperaturii apei Mării Negre la {loc}, {country} din {year}: "
+                   "comparație pe ani, media fiecărei luni, cele mai mari și mai mici valori "
+                   "și tendința pe termen lung."),
         },
-    },
-    "heatmap.html": {
-        "title": {
-            "en": "Monthly Heatmap — {loc} Black Sea Water Temperature",
-            "bg": "Месечна топлинна карта — температура на водата в {loc}",
-            "ru": "Тепловая карта по месяцам — температура воды {loc_in}",
-            "tr": "Aylık Isı Haritası — {loc} Deniz Suyu Sıcaklığı",
-            "ro": "Hartă termică lunară — temperatura apei la {loc}",
-        },
-        "desc": {
-            "en": ("Monthly Black Sea water temperature heatmap for {loc}, "
-                   "{country} — average sea surface temperature per month across "
-                   "every recorded year."),
-            "bg": ("Месечна топлинна карта на температурата на морската вода при "
-                   "{loc}, {country} — средна температура на морската повърхност "
-                   "по месеци за всяка записана година."),
-            "ru": ("Тепловая карта температуры воды в Черном море {loc_in} "
-                   "({country}) — средняя температура поверхности моря по месяцам за "
-                   "каждый год наблюдений."),
-            "tr": ("{loc} ({country}) için aylık Karadeniz su sıcaklığı ısı haritası — "
-                   "kayıtlı her yıl için aylık ortalama deniz yüzeyi sıcaklığı."),
-            "ro": ("Hartă termică lunară a temperaturii apei Mării Negre la {loc}, "
-                   "{country} — temperatura medie a suprafeței mării pe luni, pentru "
-                   "fiecare an înregistrat."),
-        },
-    },
-    "stats.html": {
-        "title": {
-            "en": "Statistics & Records — {loc} Black Sea Water Temperature",
-            "bg": "Статистика и рекорди — температура на водата в {loc}",
-            "ru": "Статистика и рекорды — температура воды {loc_in}",
-            "tr": "İstatistikler ve Rekorlar — {loc} Deniz Suyu Sıcaklığı",
-            "ro": "Statistici și recorduri — temperatura apei la {loc}",
-        },
-        "desc": {
-            "en": ("All-time records and annual statistics for Black Sea water "
-                   "temperature at {loc}, {country} — hottest and coldest readings, "
-                   "yearly min/avg/max and the long-term trend."),
-            "bg": ("Рекорди и годишна статистика за температурата на морската "
-                   "вода в Черно море при {loc}, {country} — най-високи и "
-                   "най-ниски стойности, годишни мин/ср/макс и дългосрочната "
-                   "тенденция."),
-            "ru": ("Рекорды и годовая статистика температуры воды в Черном море "
-                   "{loc_in} ({country}) — самые высокие и низкие значения, годовые "
-                   "мин./сред./макс. и долгосрочный тренд."),
-            "tr": ("{loc} ({country}) Karadeniz su sıcaklığı için tüm zamanların "
-                   "rekorları ve yıllık istatistikler — en sıcak ve en soğuk ölçümler, "
-                   "yıllık min./ort./maks. ve uzun vadeli eğilim."),
-            "ro": ("Recorduri absolute și statistici anuale pentru temperatura apei "
-                   "Mării Negre la {loc}, {country} — cele mai mari și mai mici "
-                   "valori, min./medie/max. anuale și tendința pe termen lung."),
-        },
+        "plotly": False,  # lazyChart() in data.js
     },
     "gallery.html": {
         "title": {
@@ -620,7 +569,7 @@ def lang_prefix(lang):
 
 
 def url_for(path, lang):
-    """Absolute URL for a site path ('', 'burgas/', 'burgas/compare.html', ...)."""
+    """Absolute URL for a site path ('', 'burgas/', 'burgas/history.html', ...)."""
     return "{}{}/{}".format(BASE_URL, lang_prefix(lang), path)
 
 
@@ -782,7 +731,7 @@ def bake(html, lang, loc=None):
 def prefix_links(body, lang):
     """Rewrite root-absolute page links for a non-default language (/x → /ru/x).
 
-    Applied to page bodies only: relative links (./, compare.html, ...) already
+    Applied to page bodies only: relative links (./, history.html, ...) already
     stay inside /<lang>/<slug>/, script/css assets use src= or absolute URLs,
     and the <head> is built with the right URLs directly."""
     if lang == DEFAULT_LANG:
@@ -1007,7 +956,8 @@ def location_stats(loc):
         "first": rows[0][0], "norm": norm, "norm_years": len(prior_years),
         "months": months, "rows": rows, "daily": daily,
         "seasons": swim_seasons(daily),
-        "max": max((t, dt) for dt, t in rows),
+        # First day the record was reached, as history.html computes it.
+        "max": max(((t, dt) for dt, t in rows), key=lambda p: p[0]),
         "min": min((t, dt) for dt, t in rows),
     }
 
@@ -1309,7 +1259,7 @@ def bathing_html(loc, lang):
 
 # --- Static content for the chart pages --------------------------------------
 # The charts are drawn client-side; these tables put the same numbers in the
-# HTML so the stats/heatmap/compare pages aren't empty boxes to a crawler.
+# HTML so the history page isn't empty boxes to a crawler.
 
 def mean(values):
     # fsum: plain sum() rounds differently before and after Python 3.12, which
@@ -1318,7 +1268,7 @@ def mean(values):
 
 
 def year_month_matrix(st):
-    """{year: [12 x avg or None]} from the raw readings, as heatmap.html
+    """{year: [12 x avg or None]} from the raw readings, as history.html
     computes it."""
     acc = {}
     for dt, temp in st["rows"]:
@@ -1327,13 +1277,13 @@ def year_month_matrix(st):
 
 
 def short_date(dt, lang):
-    """'Jul 24, 2024' with the abbreviated month names, as stats.html shows it."""
+    """'Jul 24, 2024' with the abbreviated month names, as history.html shows it."""
     return "{} {}, {}".format(TR[lang]["months"][int(dt[5:7]) - 1],
                               int(dt[8:10]), dt[:4])
 
 
 def records_html(lang, st):
-    """Static content of #records-grid (stats.html replaces it on load)."""
+    """Static content of #records-grid (history.html replaces it on load)."""
     if not st:
         return ""
     yearly = {}
@@ -1373,7 +1323,7 @@ def table_section(cls, h2, note, head_cells, rows):
 
 
 def stats_content_html(loc, lang, st):
-    """Yearly min/avg/max table for stats.html."""
+    """Yearly min/avg/max table for history.html."""
     if not st:
         return ""
     yearly = {}
@@ -1391,7 +1341,7 @@ def stats_content_html(loc, lang, st):
 
 
 def heatmap_content_html(loc, lang, st):
-    """Year x month table of averages for heatmap.html, cells tinted like the
+    """Year x month table of averages for history.html, cells tinted like the
     hub badges so it reads as a static heatmap."""
     if not st:
         return ""
@@ -1411,7 +1361,7 @@ def heatmap_content_html(loc, lang, st):
 
 def compare_content_html(loc, lang, st):
     """The latest reading's calendar day in every year, with the 30 days up to
-    it, for compare.html."""
+    it, for history.html."""
     if not st:
         return ""
     last = datetime.date.fromisoformat(st["date"][:10])
@@ -1493,16 +1443,14 @@ def nearby_html(loc, lang, page_file, stats):
 
 # Breadcrumb label of each per-location page (the dashboard is the town itself).
 PAGE_NAV_KEY = {
-    "compare.html": "nav_compare", "heatmap.html": "nav_heatmap",
-    "stats.html": "nav_stats", "gallery.html": "nav_gallery",
+    "history.html": "nav_history", "gallery.html": "nav_gallery",
     "weather.html": "nav_weather",
 }
 
 
 # Tabs between a town's pages, shown on phones where the menu is collapsed.
 SUB_TABS = (("index.html", "nav_dashboard"), ("weather.html", "nav_weather"),
-            ("gallery.html", "nav_gallery"), ("compare.html", "nav_compare"),
-            ("heatmap.html", "nav_heatmap"), ("stats.html", "nav_stats"))
+            ("history.html", "nav_history"), ("gallery.html", "nav_gallery"))
 
 
 def sub_tabs_html(page_file, lang):
@@ -1743,13 +1691,12 @@ def write_location_pages(stats):
                                 .replace("{date_stats}", date_stats_html(loc, lang, st))
                                 .replace("{glance}", glance_html(loc, lang, st))
                                 .replace("{seo_content}", seo_content_html(loc, lang, st)))
-                if page_file == "stats.html":
+                if page_file == "history.html":
                     body = (body.replace("{records}", records_html(lang, st))
-                                .replace("{seo_content}", stats_content_html(loc, lang, st)))
-                if page_file == "heatmap.html":
-                    body = body.replace("{seo_content}", heatmap_content_html(loc, lang, st))
-                if page_file == "compare.html":
-                    body = body.replace("{seo_content}", compare_content_html(loc, lang, st))
+                                .replace("{compare_table}", fold(compare_content_html(loc, lang, st)))
+                                .replace("{month_table}", heatmap_content_html(loc, lang, st))
+                                .replace("{year_table}", fold(stats_content_html(loc, lang, st))
+                                         + "\n" + FOLD_JS))
                 if page_file == "weather.html":
                     body = (body.replace("{wx_summary}", weather_summary_html(loc, lang, st, wx))
                                 .replace("{wx_forecast}", weather_forecast_html(loc, lang, wx)))
@@ -1784,6 +1731,31 @@ def write_location_pages(stats):
                     fh.write(page)
         print("{}: wrote {} pages x {} languages".format(
             loc["name_en"], len(PAGES), len(LANGS)))
+
+
+# Pages merged into history.html, with the section that replaced each.
+MOVED_PAGES = {"compare.html": "#years", "heatmap.html": "#months", "stats.html": ""}
+
+
+def write_moved_pages():
+    """Forwarding stubs at the old addresses. GitHub Pages can't send a 301;
+    Google treats an instant meta refresh as a permanent redirect."""
+    for loc in LOCATIONS:
+        for lang in LANGS:
+            url = url_for(site_path(loc["slug"], "history.html"), lang)
+            for page_file, anchor in MOVED_PAGES.items():
+                with open(os.path.join(out_dir_for(lang, loc["slug"]), page_file), "w",
+                          encoding="utf-8") as fh:
+                    fh.write('<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n'
+                             '    <meta charset="UTF-8">\n    <title>{title}</title>\n'
+                             '    <meta http-equiv="refresh" content="0; url={path}">\n'
+                             '    <link rel="canonical" href="{url}">\n</head>\n'
+                             '<body><a href="{path}">{title}</a></body>\n</html>\n'.format(
+                                 lang=lang, url=escape(url),
+                                 path=escape(url[len(BASE_URL):] + anchor),
+                                 title=escape(tr_fmt(
+                                     lang, "hist_h1", location=loc_full(loc, lang)))))
+    print("wrote {} forwarding pages".format(len(LOCATIONS) * len(LANGS) * len(MOVED_PAGES)))
 
 
 def write_locations_js():
@@ -2894,7 +2866,7 @@ def write_compare_locations():
 
 # Per-location pages whose rendered content follows the data (lastmod = date of
 # the latest reading). Weather pages use the date of their weather file.
-DATA_PAGES = ("index.html", "compare.html", "heatmap.html", "stats.html")
+DATA_PAGES = ("index.html", "history.html")
 
 
 def write_sitemap(stats):
@@ -3156,6 +3128,7 @@ def main():
     write_i18n_js()
     write_locations_js()
     write_location_pages(stats)
+    write_moved_pages()
     write_hub(stats)
     write_compare_locations()
     write_country_pages(stats)

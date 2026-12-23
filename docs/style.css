@@ -1462,3 +1462,12 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
         font-size: 0.8rem; color: var(--text-muted);
     }
 }
+
+/* History page: jump links, sections clear of the sticky menu. */
+.hist-links { margin: 1rem 0 0; }
+.hist-h2 { scroll-margin-top: 110px; }
+
+/* Keep brand, languages and menu button on one row on narrow phones. */
+@media (max-width: 380px) {
+    .lang-btn { padding-left: 0.15rem; padding-right: 0.15rem; }
+}
