@@ -50,8 +50,9 @@ lists every tracked location and its coordinates. Everything else reads from it:
   Bulgarian at the root and English, Russian, Turkish and Romanian under
   `/en/`, `/ru/`, `/tr/`, `/ro/`. The frontend is fully static:
   it loads each location's CSV directly from `raw.githubusercontent.com` and draws
-  the charts client-side with [Plotly](https://plotly.com/javascript/). GitHub
-  Pages serves `docs/`.
+  the charts client-side with [Plotly](https://plotly.com/javascript/). The town
+  and weather pages load Plotly only when a chart is about to scroll into view
+  (`lazyChart()` in `docs/data.js`). GitHub Pages serves `docs/`.
 
 The active pipeline (`locations.py`, `get_daily_temp.py`, `backfill.py`,
 `build_site.py`) uses **only the Python standard library** (Python 3.7+) — no

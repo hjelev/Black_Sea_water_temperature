@@ -32,8 +32,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Каква е температурата на водата в Тюленово, България днес?","acceptedAnswer":{"@type":"Answer","text":"Температурата на морската вода в Тюленово, България е 8.5°C (измерена на 23.12.2026). Това е с 2.4°C под средната за тази дата за последните 3 години (10.9°C)."}},{"@type":"Question","name":"Кога морето е най-топло в Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Най-топлият месец е август със средна температура на водата 25.5°C. Най-високата измерена стойност е 28.0°C (23.07.2024)."}},{"@type":"Question","name":"Кога е сезонът за къпане в Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Средната температура на морето е 20°C или повече от юни до септември — това е основният сезон за къпане. Най-топъл е август с 25.5°C."}},{"@type":"Question","name":"Колко студено става морето в Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Най-студеният месец е февруари със средно 6.7°C. Най-ниската измерена стойност е 4.6°C (25.02.2026)."}},{"@type":"Question","name":"Колко дълъг е сезонът за къпане в Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Водата обикновено е 20°C или повече от 4 юни до 10 октомври — около 128 дни в годината (медиана от 4 сезона)."}},{"@type":"Question","name":"Какъв е плажът в Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Брегът при Тюленово, България е предимно скалист, с клифове и само малки заливчета. Влиза се от скалите или от малки плажчета, затова е по-подходящ за гмуркане с шнорхел, отколкото за плаж с малки деца."}},{"@type":"Question","name":"Защо понякога морето в Тюленово, България внезапно става студено?","acceptedAnswer":{"@type":"Answer","text":"Заради т.нар. ъпуелинг. Когато устойчив вятър духа покрай брега или от сушата към морето ден-два, той изтласква топлия повърхностен слой навътре в морето и на негово място изплува студена вода от дълбочината. Водата може да изстине с 5–8°C за денонощие дори в разгара на лятото и обикновено се затопля отново няколко дни след смяната на вятъра. Панелът с условията на плажа по-горе показва кога има или е вероятен ъпуелинг."}},{"@type":"Question","name":"Има ли медузи в морето при Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Понякога. Най-често се среща ушатата медуза (Aurelia aurita), чието парене е много слабо. В края на лятото може да се появи и голямата коренорота медуза (Rhizostoma pulmo) — тя пари леко и краткотрайно. Прозрачните ктенофори (реброплави) изобщо не парят. Медузите са най-много в топлата вода от юли до септември, а количеството им силно варира от година на година."}},{"@type":"Question","name":"Има ли приливи и отливи в Черно море при Тюленово, България?","acceptedAnswer":{"@type":"Answer","text":"Практически няма. Черно море е почти затворено, затова приливите са едва няколко сантиметра. Промените в нивото на водата при Тюленово, България се дължат на вятъра и вълните, а не на приливите."}}]}</script>
     <link rel="icon" href="/favicon.svg">
     <link rel="preload" href="/fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=a45eb879">
-    <script src="/i18n.bg.js?v=46573384"></script>
+    <link rel="stylesheet" href="/style.css?v=46040814">
+    <script src="/i18n.bg.js?v=89db91cf"></script>
     <script src="/locations.js?v=b33e44dd"></script>
     <script>window.LOCATION_ID = 'tyulenovo'; window.LANG = 'bg'; window.LANG_PREFIX = '';</script>
     <script defer src="https://m.masoko.net/core-util" data-website-id="a6c69550-2eed-4ba4-8568-57dc4c66e466"></script>
@@ -72,7 +72,6 @@
         <div class="glance-item"><dt>Най-добър месец</dt><dd>Август · 25.5°C</dd></div>
     </dl>
 
-    <p class="location-description" data-i18n="desc_tyulenovo">Кръстено на тюлените монаси, които някога са обитавали бреговете му, това мъничко рибарско село е прочуто със зрелищните си морски пещери, естествени скални арки и отвесни скали, спускащи се в дълбока, прозрачна вода. Тук няма традиционен плаж, но драматичният скалист бряг го е превърнал в притегателна точка за скокове от скали, катерачи и подводни изследователи. Тихият му чар на „края на света“ предлага недокоснато убежище далеч от претъпканите курорти на юг.</p>
     <div id="sea-section" class="sea-section" hidden>
         <h2 data-i18n="sea_h2">Условия на плажа сега</h2>
         <div id="sea-now" class="wx-now sea-now"></div>
@@ -89,8 +88,10 @@
         <div id="wx-astro" class="wx-astro"></div>
     </a>
 
-    <h2 id="stats-title" data-i18n="dash_stats_loading">Температура на тази дата (зареждане…)</h2>
-    <div id="date-stats" class="stats-grid"></div>
+    <p class="location-description" data-i18n="desc_tyulenovo">Кръстено на тюлените монаси, които някога са обитавали бреговете му, това мъничко рибарско село е прочуто със зрелищните си морски пещери, естествени скални арки и отвесни скали, спускащи се в дълбока, прозрачна вода. Тук няма традиционен плаж, но драматичният скалист бряг го е превърнал в притегателна точка за скокове от скали, катерачи и подводни изследователи. Тихият му чар на „края на света“ предлага недокоснато убежище далеч от претъпканите курорти на юг.</p>
+
+    <h2 id="stats-title">Температура на морската вода в Тюленово, България на 23 декември — последните 5 години</h2>
+    <div id="date-stats" class="stats-grid"><div class="stat-card"><span class="year">2026</span><span class="value">8.4°C</span></div><div class="stat-card"><span class="year">2025</span><span class="value">11.6°C</span></div><div class="stat-card"><span class="year">2024</span><span class="value">11.1°C</span></div><div class="stat-card"><span class="year">2023</span><span class="value">9.9°C</span></div></div>
 
     <div id="hourly-section">
         <h2 data-i18n="weather_last48h">Температура на въздуха — последните 48 часа</h2>
@@ -130,7 +131,7 @@
     </section>
 
     <section class="swim-season">
-    <h2>Сезонът за къпане в Тюленово, България по години</h2>
+    <details class="fold"><summary><h2>Сезонът за къпане в Тюленово, България по години</h2></summary>
     <p class="tip">Първият и последният ден от всяка година със средна дневна температура на водата 20°C или повече. Обикновено 4 юни – 10 октомври, около 128 дни (медиана от 4 сезона). * Непълен сезон в данните.</p>
     <div class="table-scroll">
     <table class="month-table">
@@ -143,47 +144,49 @@
         </tbody>
     </table>
     </div>
+    </details>
     </section>
 
     <section class="faq">
     <h2>Често задавани въпроси</h2>
-        <div class="faq-item">
-            <h3>Каква е температурата на водата в Тюленово, България днес?</h3>
+        <details class="faq-item fold">
+            <summary><h3>Каква е температурата на водата в Тюленово, България днес?</h3></summary>
             <p>Температурата на морската вода в Тюленово, България е 8.5°C (измерена на 23.12.2026). Това е с 2.4°C под средната за тази дата за последните 3 години (10.9°C).</p>
-        </div>
-        <div class="faq-item">
-            <h3>Кога морето е най-топло в Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Кога морето е най-топло в Тюленово, България?</h3></summary>
             <p>Най-топлият месец е август със средна температура на водата 25.5°C. Най-високата измерена стойност е 28.0°C (23.07.2024).</p>
-        </div>
-        <div class="faq-item">
-            <h3>Кога е сезонът за къпане в Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Кога е сезонът за къпане в Тюленово, България?</h3></summary>
             <p>Средната температура на морето е 20°C или повече от юни до септември — това е основният сезон за къпане. Най-топъл е август с 25.5°C.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Колко студено става морето в Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Колко студено става морето в Тюленово, България?</h3></summary>
             <p>Най-студеният месец е февруари със средно 6.7°C. Най-ниската измерена стойност е 4.6°C (25.02.2026).</p>
-        </div>
-        <div class="faq-item">
-            <h3>Колко дълъг е сезонът за къпане в Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Колко дълъг е сезонът за къпане в Тюленово, България?</h3></summary>
             <p>Водата обикновено е 20°C или повече от 4 юни до 10 октомври — около 128 дни в годината (медиана от 4 сезона).</p>
-        </div>
-        <div class="faq-item">
-            <h3>Какъв е плажът в Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Какъв е плажът в Тюленово, България?</h3></summary>
             <p>Брегът при Тюленово, България е предимно скалист, с клифове и само малки заливчета. Влиза се от скалите или от малки плажчета, затова е по-подходящ за гмуркане с шнорхел, отколкото за плаж с малки деца.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Защо понякога морето в Тюленово, България внезапно става студено?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Защо понякога морето в Тюленово, България внезапно става студено?</h3></summary>
             <p>Заради т.нар. ъпуелинг. Когато устойчив вятър духа покрай брега или от сушата към морето ден-два, той изтласква топлия повърхностен слой навътре в морето и на негово място изплува студена вода от дълбочината. Водата може да изстине с 5–8°C за денонощие дори в разгара на лятото и обикновено се затопля отново няколко дни след смяната на вятъра. Панелът с условията на плажа по-горе показва кога има или е вероятен ъпуелинг.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Има ли медузи в морето при Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Има ли медузи в морето при Тюленово, България?</h3></summary>
             <p>Понякога. Най-често се среща ушатата медуза (Aurelia aurita), чието парене е много слабо. В края на лятото може да се появи и голямата коренорота медуза (Rhizostoma pulmo) — тя пари леко и краткотрайно. Прозрачните ктенофори (реброплави) изобщо не парят. Медузите са най-много в топлата вода от юли до септември, а количеството им силно варира от година на година.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Има ли приливи и отливи в Черно море при Тюленово, България?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Има ли приливи и отливи в Черно море при Тюленово, България?</h3></summary>
             <p>Практически няма. Черно море е почти затворено, затова приливите са едва няколко сантиметра. Промените в нивото на водата при Тюленово, България се дължат на вятъра и вълните, а не на приливите.</p>
-        </div>
+        </details>
     </section>
+    <script>if (matchMedia('(min-width: 768px)').matches) document.querySelectorAll('details.fold').forEach(d => { d.open = true; });</script>
 
     <section class="nearby">
     <h2>Близки плажове и градове</h2>
@@ -204,8 +207,7 @@
     <a href="https://masoko.net" target="_blank" rel="noopener">masoko.net</a>
 </footer>
 <script src="/moon-icon.js?v=e0a1411e"></script>
-<script src="https://cdn.plot.ly/plotly-cartesian-2.27.0.min.js"></script>
-<script src="/data.js?v=46a9b7a9"></script>
+<script src="/data.js?v=18c5a286"></script>
 <script>
 loadData().then(records => {
     const last = records[records.length - 1];
@@ -215,6 +217,7 @@ loadData().then(records => {
 
     // Stats cards
     const statsEl = document.getElementById('date-stats');
+    let cards = '';
     document.getElementById('stats-title').textContent =
         bgPrepositions(t('dash_stats_title')
             .replace('{location}', locationName())
@@ -223,18 +226,16 @@ loadData().then(records => {
     for (let i = 0; i < 5; i++) {
         const year = maxYear - i;
         const dayRecs = records.filter(r => r.year === year && r.month === month && r.day === day);
-        const avg = dayRecs.length > 0
-            ? (dayRecs.reduce((s, r) => s + r.temp, 0) / dayRecs.length).toFixed(1) + '°C'
-            : 'N/A';
-        statsEl.innerHTML += `<div class="stat-card">
+        if (!dayRecs.length) continue;   // no data that year (short history)
+        const avg = (dayRecs.reduce((s, r) => s + r.temp, 0) / dayRecs.length).toFixed(1) + '°C';
+        cards += `<div class="stat-card">
             <span class="year">${year}</span>
             <span class="value">${avg}</span>
         </div>`;
     }
+    statsEl.innerHTML = cards;
 
     renderWaterHero(document.getElementById('water-hero'), records);
-
-    const theme = plotlyTheme();
 
     // Recent 30 days chart, with the previous years' average for the same dates
     const cutoff = new Date(last.dateStr);
@@ -262,16 +263,16 @@ loadData().then(records => {
             hovertemplate: '%{x|%b %d}: %{y:.1f}°C<extra>' + t('dash_avg_label') + '</extra>'
         });
     }
-    Plotly.newPlot('recent-chart', recentTraces, {
+    lazyChart('recent-chart', theme => Plotly.newPlot('recent-chart', recentTraces, {
         ...theme,
         showlegend: recentTraces.length > 1,
         legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.12 },
         xaxis: { ...theme.xaxis, title: '' },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°' }
-    }, plotlyConfig());
+    }, plotlyConfig()));
 
     // Full history chart
-    Plotly.newPlot('main-chart', [{
+    lazyChart('main-chart', theme => Plotly.newPlot('main-chart', [{
         x: records.map(r => r.dateStr),
         y: records.map(r => r.temp),
         type: 'scatter', mode: 'lines',
@@ -294,7 +295,7 @@ loadData().then(records => {
             rangeslider: { visible: true, thickness: 0.08, bgcolor: 'rgba(128,128,128,0.08)' }
         },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°', fixedrange: false }
-    }, plotlyConfig());
+    }, plotlyConfig()));
 });
 Promise.all([loadWeatherData(getLocation()), loadData()]).then(([data, records]) => {
     renderWeatherNow(document.getElementById('current-weather'), data.current, data.updated);

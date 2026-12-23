@@ -271,8 +271,9 @@
                 + ` ${fmtTime.format(date)}<span class="moon-zodiac">${zodiacHtml(moonState(date).zodiac)}</span>`;
             row.last = p.q;
         });
+        const labels = [...document.querySelectorAll('#moon-year thead th')].map(th => th.textContent.trim());
         document.querySelector('#moon-year tbody').innerHTML = rows.map(r =>
-            `<tr>${r.cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+            `<tr>${r.cells.map((c, i) => `<td data-label="${labels[i]}">${c}</td>`).join('')}</tr>`).join('');
     }
 
     function renderAll() {

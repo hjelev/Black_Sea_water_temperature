@@ -35,6 +35,8 @@
         });
     }
 
+    let map = null;
+
     function initMap() {
         const el = document.getElementById('map');
         if (!el || !window.L || !window.LOCATIONS) return;
@@ -48,7 +50,7 @@
         const coords = Object.values(window.LOCATIONS)
             .filter(loc => typeof loc.lat === 'number' && typeof loc.lon === 'number')
             .map(loc => [loc.lat, loc.lon]);
-        const map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 1 });
+        map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.25, zoomDelta: 1 });
         // Re-measure first: the layout can still shift after the map is created.
         const fitToLocations = () => {
             map.invalidateSize();
@@ -169,8 +171,16 @@
             return rec && rec.temp != null && !isNaN(rec.temp) ? rec.temp : -Infinity;
         };
 
+        let wasSearching = false;
         function apply() {
             const q = search.value.trim().toLowerCase();
+            // The search box sits above the map: hide the map while searching
+            // so the matches show up right under the box.
+            const searching = !!q;
+            if (document.body.classList.toggle('hub-searching', searching) !== wasSearching) {
+                wasSearching = searching;
+                if (!searching && map) map.invalidateSize();
+            }
             if (sort.checked) {
                 cards.slice().sort((a, b) => tempOf(b) - tempOf(a)).forEach(c => flat.appendChild(c));
             } else {

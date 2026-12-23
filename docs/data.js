@@ -422,7 +422,6 @@ window.renderHourlyChart = function(containerId, hourly, opts) {
         if (section) section.style.display = 'none';
         return;
     }
-    const theme = window.plotlyTheme();
     const locale = getLocale();
     // Real date axis (not categories) so Plotly thins the ticks to fit any width.
     const times = hourly.map(h => new Date(h.time + 'Z'));
@@ -438,7 +437,7 @@ window.renderHourlyChart = function(containerId, hourly, opts) {
         .map(({ h, i }) => ({ x: times[i], y: h.temp, yshift: 16, showarrow: false,
                               text: window.weatherIcon(h.code), font: { size: 15 } })) : [];
     if (annotations.length && range) range[1] += (range[1] - range[0]) * 0.12;
-    Plotly.newPlot(containerId, [{
+    window.lazyChart(containerId, theme => Plotly.newPlot(containerId, [{
         x: times,
         y: temps,
         type: 'scatter', mode: 'lines',
@@ -451,7 +450,7 @@ window.renderHourlyChart = function(containerId, hourly, opts) {
         xaxis: { ...theme.xaxis, title: '', tickformat: '%H:%M\n%d.%m' },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°', rangemode: 'normal', range },
         annotations
-    }, window.plotlyConfig());
+    }, window.plotlyConfig()));
 };
 
 // [min, max] of the values with a little headroom, so filled areas don't
@@ -462,6 +461,36 @@ window.paddedRange = function(values) {
     const lo = Math.min(...v), hi = Math.max(...v);
     const pad = Math.max(0.5, (hi - lo) * 0.1);
     return [lo - pad, hi + pad];
+};
+
+// Plotly partial bundle (scatter + heatmap, ~420 KB gzipped). Pages that lead
+// with a chart load it in the HTML (PLOTLY_TAG in build_site.py, same version);
+// the others fetch it here when the first chart comes near the screen.
+const PLOTLY_SRC = 'https://cdn.plot.ly/plotly-cartesian-2.27.0.min.js';
+let plotlyLoading = null;
+function loadPlotly() {
+    if (window.Plotly) return Promise.resolve();
+    return plotlyLoading = plotlyLoading || new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = PLOTLY_SRC;
+        s.onload = resolve;
+        s.onerror = () => { plotlyLoading = null; s.remove(); reject(new Error('Plotly failed to load')); };
+        document.head.appendChild(s);
+    });
+}
+
+// Call draw(theme) once the element with this id is within a screen of view.
+window.lazyChart = function(id, draw) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const run = () => loadPlotly().then(() => draw(window.plotlyTheme()));
+    if (!window.IntersectionObserver) { run(); return; }
+    const io = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        run();
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
 };
 
 window.plotlyConfig = function() {

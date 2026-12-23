@@ -49,7 +49,7 @@ def build_api_url(lat, lon):
         "?latitude={lat}&longitude={lon}"
         "&daily={daily}&current={current}&hourly={hourly}"
         "&past_hours=48&forecast_hours=0"
-        "&timezone=UTC&past_days=5&forecast_days=5"
+        "&timezone=UTC&past_days=5&forecast_days=7"
     ).format(lat=lat, lon=lon, daily=DAILY_VARS,
               current=CURRENT_VARS, hourly=HOURLY_VARS)
 

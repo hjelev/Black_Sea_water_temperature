@@ -84,7 +84,6 @@ const I18N = {
     "map_view": "Открыть",
     "dash_h1": "Температура морской воды {location_in}",
     "dash_subtitle": "Температура воды в Черном море — {location}",
-    "dash_stats_loading": "Температура на эту дату (загрузка…)",
     "dash_stats_title": "Температура воды на {date} за последние 5 лет — {location}",
     "dash_last30": "Температура воды за последние 30 дней {location_in}",
     "dash_full": "Полная история температуры воды {location_in}",

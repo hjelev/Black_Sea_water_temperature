@@ -84,7 +84,6 @@ const I18N = {
     "map_view": "View dashboard",
     "dash_h1": "Sea Water Temperature in {location}",
     "dash_subtitle": "Black Sea water temperature — {location}",
-    "dash_stats_loading": "Temperature on this date (loading…)",
     "dash_stats_title": "Sea water temperature in {location} on {date} — last 5 years",
     "dash_last30": "Water temperature during the last 30 days in {location}",
     "dash_full": "Full history of Black Sea water in {location}",

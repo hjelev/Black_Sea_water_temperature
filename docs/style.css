@@ -1100,7 +1100,10 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
 .faq-item h3 { color: var(--text); font-size: 1.15rem; margin: 0 0 0.3rem; }
 .faq-item p { margin: 0; color: var(--text-muted); line-height: 1.6; max-width: 75ch; }
 @media (min-width: 860px) {
-    .faq-item { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; }
+    .faq-item:not(details) { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; }
+    @supports selector(::details-content) {
+        details.faq-item[open] { display: grid; grid-template-columns: 2fr 3fr; gap: 2.5rem; }
+    }
 }
 
 /* Nearby locations (every location page) */
@@ -1407,5 +1410,55 @@ a.wx-tile-link:hover, a.wx-tile-link:focus-visible { box-shadow: inset 0 0 0 2px
         color: var(--text);
         font-weight: 650;
         box-shadow: inset 0 -2px var(--accent);
+    }
+}
+
+
+/* Collapsible dashboard sections: closed on phones, opened by FOLD_JS on
+   wider screens. */
+.fold > summary { cursor: pointer; list-style: none; position: relative; padding-right: 2rem; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after {
+    content: "›"; position: absolute; right: 0.5rem; top: 50%;
+    color: var(--accent); font-weight: 700; font-size: 1.5rem; line-height: 1;
+    transform: translateY(-50%) rotate(90deg); transition: transform 0.15s;
+}
+.fold[open] > summary::after { transform: translateY(-50%) rotate(-90deg); }
+.fold > summary h3 { margin: 0; }
+.faq-item.fold[open] > summary { align-self: start; }
+.faq-item.fold > p { margin-top: 0.4rem; }
+.fold > summary h2 + .tip { margin-top: 0; }
+
+/* Homepage: matches replace the map while searching. */
+.hub-searching .hub-head, .hub-searching #map { display: none; }
+.container > .hub-search { display: block; width: 100%; margin: 1.25rem 0 0; }
+
+@media (max-width: 600px) {
+    /* Closed sections stack as a compact list. */
+    section:has(> details.fold) { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+    section:has(> details.fold) + section:has(> details.fold) { margin-top: 0; }
+    .fold > summary h2 { margin: 0; padding: 1rem 0; font-size: 1.15rem; }
+    .fold[open] { padding-bottom: 1rem; }
+    .faq-item.fold { padding: 0; }
+    .faq-item.fold > summary { padding: 0.85rem 2rem 0.85rem 0; }
+    .faq-item.fold > summary h3 { font-size: 1.05rem; }
+
+    /* Bigger tap targets for the small text links. */
+    .footer a, .breadcrumb a { display: inline-block; padding: 0.6rem 0; }
+    .month-table tbody th > a { display: block; padding: 0.6rem 0; margin: -0.35rem 0; }
+
+    /* Moon year table: one card per lunar cycle, two phases a row. */
+    .moon-year-table, .moon-year-table tbody { display: block; }
+    .moon-year-table thead { display: none; }
+    .moon-year-table tr {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem;
+        padding: 0.9rem 0; border-bottom: 1px solid var(--line);
+    }
+    .moon-year-table tr:last-child { border-bottom: 0; }
+    .moon-year-table td { padding: 0; border: 0; white-space: normal; }
+    .moon-year-table td:empty { display: none; }
+    .moon-year-table td::before {
+        content: attr(data-label); display: block;
+        font-size: 0.8rem; color: var(--text-muted);
     }
 }

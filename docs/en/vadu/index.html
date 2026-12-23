@@ -32,8 +32,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the water temperature in Vadu & Corbu, Romania today?","acceptedAnswer":{"@type":"Answer","text":"The sea water temperature in Vadu & Corbu, Romania is 7.2°C (measured Dec 23, 2026). That is 1.0°C colder than the 3-year average for this date (8.2°C)."}},{"@type":"Question","name":"When is the sea warmest in Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"The warmest month is August, with an average water temperature of 25.3°C. The highest reading on record is 28.8°C (Jul 22, 2024)."}},{"@type":"Question","name":"When is the swimming season in Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"The sea averages 20°C or more from June to September, which is the main swimming season. August is the warmest month at 25.3°C."}},{"@type":"Question","name":"How cold does the sea get in Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"The coldest month is February, averaging 5.0°C. The lowest reading on record is 3.1°C (Feb 24, 2025)."}},{"@type":"Question","name":"How long is the swimming season in Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"The water typically stays at 20°C or above from June 6 to October 8 — about 126 days a year (median of 4 seasons)."}},{"@type":"Question","name":"What kind of beach is in Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"Vadu & Corbu, Romania has sandy beaches, mostly with a gentle entry into the water."}},{"@type":"Question","name":"Why is the sea in Vadu & Corbu, Romania sometimes suddenly cold?","acceptedAnswer":{"@type":"Answer","text":"Because of upwelling. When a steady wind blows along the coast or away from it for a day or two, it pushes the warm surface layer out to sea and cold water from below rises to replace it. The water can cool by 5–8°C within a day, even in midsummer, and usually warms up again a few days after the wind changes. The beach conditions panel above shows when upwelling is under way or likely."}},{"@type":"Question","name":"Are there jellyfish in the sea at Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. The most common is the moon jellyfish (Aurelia aurita), whose sting is very weak. In late summer the large barrel jellyfish (Rhizostoma pulmo) can appear; its sting causes mild, short-lived irritation. The transparent comb jellies don't sting at all. Numbers peak in warm water from July to September and vary a lot from year to year."}},{"@type":"Question","name":"Are there tides in the Black Sea at Vadu & Corbu, Romania?","acceptedAnswer":{"@type":"Answer","text":"Practically none. The Black Sea is almost enclosed, so the tidal range is only a few centimetres. Changes in the water level at Vadu & Corbu, Romania come from wind and waves, not tides."}}]}</script>
     <link rel="icon" href="/favicon.svg">
     <link rel="preload" href="/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=a45eb879">
-    <script src="/i18n.en.js?v=dd059970"></script>
+    <link rel="stylesheet" href="/style.css?v=46040814">
+    <script src="/i18n.en.js?v=c0463a1f"></script>
     <script src="/locations.js?v=b33e44dd"></script>
     <script>window.LOCATION_ID = 'vadu'; window.LANG = 'en'; window.LANG_PREFIX = '/en';</script>
     <script defer src="https://m.masoko.net/core-util" data-website-id="a6c69550-2eed-4ba4-8568-57dc4c66e466"></script>
@@ -72,7 +72,6 @@
         <div class="glance-item"><dt>Best month</dt><dd>July · 25.0°C</dd></div>
     </dl>
 
-    <p class="location-description" data-i18n="desc_vadu">These pristine, 'wild' beaches lie within the Danube Delta Biosphere Reserve, offering untouched dunes, reed beds and rich birdlife far from any resort. They draw visitors looking to escape commercial infrastructure for serenity and raw nature.</p>
     <div id="sea-section" class="sea-section" hidden>
         <h2 data-i18n="sea_h2">Beach Conditions Now</h2>
         <div id="sea-now" class="wx-now sea-now"></div>
@@ -89,8 +88,10 @@
         <div id="wx-astro" class="wx-astro"></div>
     </a>
 
-    <h2 id="stats-title" data-i18n="dash_stats_loading">Temperature on this date (loading…)</h2>
-    <div id="date-stats" class="stats-grid"></div>
+    <p class="location-description" data-i18n="desc_vadu">These pristine, 'wild' beaches lie within the Danube Delta Biosphere Reserve, offering untouched dunes, reed beds and rich birdlife far from any resort. They draw visitors looking to escape commercial infrastructure for serenity and raw nature.</p>
+
+    <h2 id="stats-title">Sea water temperature in Vadu &amp; Corbu, Romania on December 23 — last 5 years</h2>
+    <div id="date-stats" class="stats-grid"><div class="stat-card"><span class="year">2026</span><span class="value">7.1°C</span></div><div class="stat-card"><span class="year">2025</span><span class="value">9.4°C</span></div><div class="stat-card"><span class="year">2024</span><span class="value">8.5°C</span></div><div class="stat-card"><span class="year">2023</span><span class="value">6.6°C</span></div></div>
 
     <div id="hourly-section">
         <h2 data-i18n="weather_last48h">Air Temperature — Last 48 Hours</h2>
@@ -130,7 +131,7 @@
     </section>
 
     <section class="swim-season">
-    <h2>Swimming Season in Vadu &amp; Corbu, Romania, Year by Year</h2>
+    <details class="fold"><summary><h2>Swimming Season in Vadu &amp; Corbu, Romania, Year by Year</h2></summary>
     <p class="tip">First and last day of each year with a daily mean water temperature of 20°C or more. Typically June 6 – October 8, about 126 days (median of 4 seasons). * Incomplete season in the data.</p>
     <div class="table-scroll">
     <table class="month-table">
@@ -143,47 +144,49 @@
         </tbody>
     </table>
     </div>
+    </details>
     </section>
 
     <section class="faq">
     <h2>Frequently asked questions</h2>
-        <div class="faq-item">
-            <h3>What is the water temperature in Vadu &amp; Corbu, Romania today?</h3>
+        <details class="faq-item fold">
+            <summary><h3>What is the water temperature in Vadu &amp; Corbu, Romania today?</h3></summary>
             <p>The sea water temperature in Vadu &amp; Corbu, Romania is 7.2°C (measured Dec 23, 2026). That is 1.0°C colder than the 3-year average for this date (8.2°C).</p>
-        </div>
-        <div class="faq-item">
-            <h3>When is the sea warmest in Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>When is the sea warmest in Vadu &amp; Corbu, Romania?</h3></summary>
             <p>The warmest month is August, with an average water temperature of 25.3°C. The highest reading on record is 28.8°C (Jul 22, 2024).</p>
-        </div>
-        <div class="faq-item">
-            <h3>When is the swimming season in Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>When is the swimming season in Vadu &amp; Corbu, Romania?</h3></summary>
             <p>The sea averages 20°C or more from June to September, which is the main swimming season. August is the warmest month at 25.3°C.</p>
-        </div>
-        <div class="faq-item">
-            <h3>How cold does the sea get in Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>How cold does the sea get in Vadu &amp; Corbu, Romania?</h3></summary>
             <p>The coldest month is February, averaging 5.0°C. The lowest reading on record is 3.1°C (Feb 24, 2025).</p>
-        </div>
-        <div class="faq-item">
-            <h3>How long is the swimming season in Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>How long is the swimming season in Vadu &amp; Corbu, Romania?</h3></summary>
             <p>The water typically stays at 20°C or above from June 6 to October 8 — about 126 days a year (median of 4 seasons).</p>
-        </div>
-        <div class="faq-item">
-            <h3>What kind of beach is in Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>What kind of beach is in Vadu &amp; Corbu, Romania?</h3></summary>
             <p>Vadu &amp; Corbu, Romania has sandy beaches, mostly with a gentle entry into the water.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Why is the sea in Vadu &amp; Corbu, Romania sometimes suddenly cold?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Why is the sea in Vadu &amp; Corbu, Romania sometimes suddenly cold?</h3></summary>
             <p>Because of upwelling. When a steady wind blows along the coast or away from it for a day or two, it pushes the warm surface layer out to sea and cold water from below rises to replace it. The water can cool by 5–8°C within a day, even in midsummer, and usually warms up again a few days after the wind changes. The beach conditions panel above shows when upwelling is under way or likely.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Are there jellyfish in the sea at Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Are there jellyfish in the sea at Vadu &amp; Corbu, Romania?</h3></summary>
             <p>Sometimes. The most common is the moon jellyfish (Aurelia aurita), whose sting is very weak. In late summer the large barrel jellyfish (Rhizostoma pulmo) can appear; its sting causes mild, short-lived irritation. The transparent comb jellies don't sting at all. Numbers peak in warm water from July to September and vary a lot from year to year.</p>
-        </div>
-        <div class="faq-item">
-            <h3>Are there tides in the Black Sea at Vadu &amp; Corbu, Romania?</h3>
+        </details>
+        <details class="faq-item fold">
+            <summary><h3>Are there tides in the Black Sea at Vadu &amp; Corbu, Romania?</h3></summary>
             <p>Practically none. The Black Sea is almost enclosed, so the tidal range is only a few centimetres. Changes in the water level at Vadu &amp; Corbu, Romania come from wind and waves, not tides.</p>
-        </div>
+        </details>
     </section>
+    <script>if (matchMedia('(min-width: 768px)').matches) document.querySelectorAll('details.fold').forEach(d => { d.open = true; });</script>
 
     <section class="nearby">
     <h2>Nearby beaches and towns</h2>
@@ -204,8 +207,7 @@
     <a href="https://masoko.net" target="_blank" rel="noopener">masoko.net</a>
 </footer>
 <script src="/moon-icon.js?v=e0a1411e"></script>
-<script src="https://cdn.plot.ly/plotly-cartesian-2.27.0.min.js"></script>
-<script src="/data.js?v=46a9b7a9"></script>
+<script src="/data.js?v=18c5a286"></script>
 <script>
 loadData().then(records => {
     const last = records[records.length - 1];
@@ -215,6 +217,7 @@ loadData().then(records => {
 
     // Stats cards
     const statsEl = document.getElementById('date-stats');
+    let cards = '';
     document.getElementById('stats-title').textContent =
         bgPrepositions(t('dash_stats_title')
             .replace('{location}', locationName())
@@ -223,18 +226,16 @@ loadData().then(records => {
     for (let i = 0; i < 5; i++) {
         const year = maxYear - i;
         const dayRecs = records.filter(r => r.year === year && r.month === month && r.day === day);
-        const avg = dayRecs.length > 0
-            ? (dayRecs.reduce((s, r) => s + r.temp, 0) / dayRecs.length).toFixed(1) + '°C'
-            : 'N/A';
-        statsEl.innerHTML += `<div class="stat-card">
+        if (!dayRecs.length) continue;   // no data that year (short history)
+        const avg = (dayRecs.reduce((s, r) => s + r.temp, 0) / dayRecs.length).toFixed(1) + '°C';
+        cards += `<div class="stat-card">
             <span class="year">${year}</span>
             <span class="value">${avg}</span>
         </div>`;
     }
+    statsEl.innerHTML = cards;
 
     renderWaterHero(document.getElementById('water-hero'), records);
-
-    const theme = plotlyTheme();
 
     // Recent 30 days chart, with the previous years' average for the same dates
     const cutoff = new Date(last.dateStr);
@@ -262,16 +263,16 @@ loadData().then(records => {
             hovertemplate: '%{x|%b %d}: %{y:.1f}°C<extra>' + t('dash_avg_label') + '</extra>'
         });
     }
-    Plotly.newPlot('recent-chart', recentTraces, {
+    lazyChart('recent-chart', theme => Plotly.newPlot('recent-chart', recentTraces, {
         ...theme,
         showlegend: recentTraces.length > 1,
         legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.12 },
         xaxis: { ...theme.xaxis, title: '' },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°' }
-    }, plotlyConfig());
+    }, plotlyConfig()));
 
     // Full history chart
-    Plotly.newPlot('main-chart', [{
+    lazyChart('main-chart', theme => Plotly.newPlot('main-chart', [{
         x: records.map(r => r.dateStr),
         y: records.map(r => r.temp),
         type: 'scatter', mode: 'lines',
@@ -294,7 +295,7 @@ loadData().then(records => {
             rangeslider: { visible: true, thickness: 0.08, bgcolor: 'rgba(128,128,128,0.08)' }
         },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°', fixedrange: false }
-    }, plotlyConfig());
+    }, plotlyConfig()));
 });
 Promise.all([loadWeatherData(getLocation()), loadData()]).then(([data, records]) => {
     renderWeatherNow(document.getElementById('current-weather'), data.current, data.updated);

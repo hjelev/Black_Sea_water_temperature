@@ -29,8 +29,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Karadeniz","item":"https://more.masoko.net/tr/"},{"@type":"ListItem","position":2,"name":"Bulgaristan","item":"https://more.masoko.net/tr/bulgaria/"},{"@type":"ListItem","position":3,"name":"İrakli Plajı","item":"https://more.masoko.net/tr/irakli/"},{"@type":"ListItem","position":4,"name":"Hava Durumu","item":"https://more.masoko.net/tr/irakli/weather.html"}]}</script>
     <link rel="icon" href="/favicon.svg">
     <link rel="preload" href="/fonts/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=a45eb879">
-    <script src="/i18n.tr.js?v=f59eec85"></script>
+    <link rel="stylesheet" href="/style.css?v=46040814">
+    <script src="/i18n.tr.js?v=8aeaaf1e"></script>
     <script src="/locations.js?v=b33e44dd"></script>
     <script>window.LOCATION_ID = 'irakli'; window.LANG = 'tr'; window.LANG_PREFIX = '/tr';</script>
     <script defer src="https://m.masoko.net/core-util" data-website-id="a6c69550-2eed-4ba4-8568-57dc4c66e466"></script>
@@ -116,8 +116,7 @@
     <a href="https://masoko.net" target="_blank" rel="noopener">masoko.net</a>
 </footer>
 <script src="/moon-icon.js?v=e0a1411e"></script>
-<script src="https://cdn.plot.ly/plotly-cartesian-2.27.0.min.js"></script>
-<script src="/data.js?v=46a9b7a9"></script>
+<script src="/data.js?v=18c5a286"></script>
 <script>
 
 const round = v => v != null ? Math.round(v) : '–';
@@ -158,7 +157,6 @@ function renderDays(el, days) {
 
 // Daily air min–max band with the daily mean sea temperature on top.
 function renderAirSea(id, days, records) {
-    const theme = plotlyTheme();
     const x = days.map(d => d.date);
     const seaByDay = {};
     (records || []).forEach(r => {
@@ -167,7 +165,7 @@ function renderAirSea(id, days, records) {
     });
     const sea = x.map(d => seaByDay[d] ? seaByDay[d].reduce((a, b) => a + b, 0) / seaByDay[d].length : null);
     const todayStr = new Date().toISOString().slice(0, 10);
-    Plotly.newPlot(id, [
+    lazyChart(id, theme => Plotly.newPlot(id, [
         { x, y: days.map(d => d.temp_min), name: t('weather_air_min'), type: 'scatter', mode: 'lines',
           line: { color: chartColor('air'), width: 0, shape: 'spline' }, showlegend: false,
           hovertemplate: '%{y:.0f}°C<extra>' + t('weather_air_min') + '</extra>' },
@@ -181,25 +179,29 @@ function renderAirSea(id, days, records) {
     ], {
         ...theme,
         hovermode: 'x unified',
-        legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.12 },
+        // Legend above the "today" label, which sits right on top of the plot.
+        margin: { ...theme.margin, t: 64 },
+        legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.08, yanchor: 'bottom' },
         xaxis: { ...theme.xaxis, title: '', type: 'date', tickformat: '%d.%m', dtick: 86400000 },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°' },
         shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: todayStr, x1: todayStr, y0: 0, y1: 1,
                    line: { color: 'rgba(128,128,128,0.6)', width: 1, dash: 'dot' } }],
         annotations: [{ x: todayStr, y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', showarrow: false,
                         text: t('weather_today'), font: { size: 11, color: theme.xaxis.color } }]
-    }, plotlyConfig());
+    }, plotlyConfig()));
 }
 
 Promise.all([
     loadWeatherData(getLocation()),
     loadData().catch(() => null)
 ]).then(([data, records]) => {
+    // The file runs 7 days ahead for the dashboard; this page shows 5 + 5.
+    const days = (data.days || []).slice(0, 10);
     renderWeatherNow(document.getElementById('wx-now'), data.current, data.updated,
         records && records.length ? records[records.length - 1].temp : null);
     renderAstro(document.getElementById('wx-astro'), data.days, getLocation());
-    renderDays(document.getElementById('wx-days'), data.days || []);
-    renderAirSea('wx-air-sea', data.days || [], records);
+    renderDays(document.getElementById('wx-days'), days);
+    renderAirSea('wx-air-sea', days, records);
     renderHourlyChart('hourly-chart', data.hourly, { icons: true });
 });
 </script>

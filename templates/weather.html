@@ -100,7 +100,6 @@ function renderDays(el, days) {
 
 // Daily air min–max band with the daily mean sea temperature on top.
 function renderAirSea(id, days, records) {
-    const theme = plotlyTheme();
     const x = days.map(d => d.date);
     const seaByDay = {};
     (records || []).forEach(r => {
@@ -109,7 +108,7 @@ function renderAirSea(id, days, records) {
     });
     const sea = x.map(d => seaByDay[d] ? seaByDay[d].reduce((a, b) => a + b, 0) / seaByDay[d].length : null);
     const todayStr = new Date().toISOString().slice(0, 10);
-    Plotly.newPlot(id, [
+    lazyChart(id, theme => Plotly.newPlot(id, [
         { x, y: days.map(d => d.temp_min), name: t('weather_air_min'), type: 'scatter', mode: 'lines',
           line: { color: chartColor('air'), width: 0, shape: 'spline' }, showlegend: false,
           hovertemplate: '%{y:.0f}°C<extra>' + t('weather_air_min') + '</extra>' },
@@ -123,25 +122,29 @@ function renderAirSea(id, days, records) {
     ], {
         ...theme,
         hovermode: 'x unified',
-        legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.12 },
+        // Legend above the "today" label, which sits right on top of the plot.
+        margin: { ...theme.margin, t: 64 },
+        legend: { ...theme.legend, orientation: 'h', x: 0, y: 1.08, yanchor: 'bottom' },
         xaxis: { ...theme.xaxis, title: '', type: 'date', tickformat: '%d.%m', dtick: 86400000 },
         yaxis: { ...theme.yaxis, title: '', ticksuffix: '°' },
         shapes: [{ type: 'line', xref: 'x', yref: 'paper', x0: todayStr, x1: todayStr, y0: 0, y1: 1,
                    line: { color: 'rgba(128,128,128,0.6)', width: 1, dash: 'dot' } }],
         annotations: [{ x: todayStr, y: 1, xref: 'x', yref: 'paper', yanchor: 'bottom', showarrow: false,
                         text: t('weather_today'), font: { size: 11, color: theme.xaxis.color } }]
-    }, plotlyConfig());
+    }, plotlyConfig()));
 }
 
 Promise.all([
     loadWeatherData(getLocation()),
     loadData().catch(() => null)
 ]).then(([data, records]) => {
+    // The file runs 7 days ahead for the dashboard; this page shows 5 + 5.
+    const days = (data.days || []).slice(0, 10);
     renderWeatherNow(document.getElementById('wx-now'), data.current, data.updated,
         records && records.length ? records[records.length - 1].temp : null);
     renderAstro(document.getElementById('wx-astro'), data.days, getLocation());
-    renderDays(document.getElementById('wx-days'), data.days || []);
-    renderAirSea('wx-air-sea', data.days || [], records);
+    renderDays(document.getElementById('wx-days'), days);
+    renderAirSea('wx-air-sea', days, records);
     renderHourlyChart('hourly-chart', data.hourly, { icons: true });
 });
 </script>

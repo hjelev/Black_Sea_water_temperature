@@ -84,7 +84,6 @@ const I18N = {
     "map_view": "Ayrıntıları gör",
     "dash_h1": "Deniz Suyu Sıcaklığı — {location}",
     "dash_subtitle": "Karadeniz su sıcaklığı — {location}",
-    "dash_stats_loading": "Bu tarihteki sıcaklık (yükleniyor…)",
     "dash_stats_title": "{date} tarihinde deniz suyu sıcaklığı, son 5 yıl — {location}",
     "dash_last30": "Son 30 günde su sıcaklığı — {location}",
     "dash_full": "Karadeniz su sıcaklığının tüm geçmişi — {location}",

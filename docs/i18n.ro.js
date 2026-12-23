@@ -84,7 +84,6 @@ const I18N = {
     "map_view": "Vezi detalii",
     "dash_h1": "Temperatura apei mării la {location}",
     "dash_subtitle": "Temperatura apei Mării Negre — {location}",
-    "dash_stats_loading": "Temperatura la această dată (se încarcă…)",
     "dash_stats_title": "Temperatura apei mării la {date}, ultimii 5 ani — {location}",
     "dash_last30": "Temperatura apei în ultimele 30 de zile la {location}",
     "dash_full": "Istoricul complet al temperaturii apei la {location}",
