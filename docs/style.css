@@ -208,13 +208,15 @@ button, input, select { font: inherit; }
     z-index: 1; /* keep tiles/controls below the sticky nav (z-index 100) */
     background: var(--sunken);
 }
-/* Temperature pins (Leaflet divIcon) */
+/* Temperature pins (Leaflet divIcon): the label floats above the location and
+   the tip of its pointer marks the exact spot */
 .map-temp-pin-inner {
+    position: relative;
     --wh-color: #888;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-100% - 8px));
     padding: 0.3rem 0.55rem 0.3rem 0.4rem;
     border-radius: 999px;
     background: var(--panel);
@@ -234,9 +236,19 @@ button, input, select { font: inherit; }
     border-radius: 50%;
     background: var(--wh-color);
 }
+.map-temp-pin-inner::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    width: 12px;
+    height: 9px;
+    transform: translateX(-50%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: var(--wh-color);
+}
 /* Cluster bubble: bigger pin with a member-count badge */
 .map-cluster {
-    position: relative;
     padding: 0.45rem 0.7rem 0.45rem 0.5rem;
     font-size: 1.05rem;
     cursor: pointer;

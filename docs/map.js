@@ -35,6 +35,24 @@
         });
     }
 
+    // markercluster puts a bubble at the average position of its members, which
+    // on a curved coast is often out at sea. Show it at the member nearest to
+    // that average instead (_wLatLng keeps the average for parent clusters).
+    function snapClustersToMembers() {
+        const proto = L.MarkerCluster.prototype;
+        const recalculate = proto._recalculateBounds;
+        proto._recalculateBounds = function () {
+            recalculate.call(this);
+            const centre = this._wLatLng;
+            if (!centre) return;
+            let best = Infinity;
+            this.getAllChildMarkers().forEach(m => {
+                const d = centre.distanceTo(m.getLatLng());
+                if (d < best) { best = d; this._latlng = m.getLatLng(); }
+            });
+        };
+    }
+
     let map = null;
 
     function initMap() {
@@ -65,6 +83,7 @@
 
         // Group nearby pins into one bubble (average temperature + count) so the
         // 50+ locations don't pile up at basin zoom; they split apart on zoom-in.
+        if (L.MarkerCluster) snapClustersToMembers();
         const group = window.L.markerClusterGroup
             ? L.markerClusterGroup({
                 maxClusterRadius: 64,
@@ -95,7 +114,8 @@
                         className: 'map-temp-pin',
                         html: '<span class="map-temp-pin-inner" style="--wh-color:'
                             + tempColor(temp) + '">' + pinText + '</span>',
-                        iconSize: null
+                        iconSize: null,
+                        popupAnchor: [0, -32]
                     });
 
                     const dateLine = rec
